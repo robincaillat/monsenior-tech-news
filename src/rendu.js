@@ -92,7 +92,8 @@ export function pageAccueil(journees, site) {
       `<button type="button" class="onglet focus" data-valeur="${valeur}" aria-pressed="${valeur === 'tous'}">${esc(libelle)}</button>`)
     .join('\n      ');
 
-  const contenu = `<div class="intro">
+  const contenu = `${outilsMiseAJour()}
+  <div class="intro">
     <div class="intro__texte">
       <h1>Quoi de neuf</h1>
       <p class="discret">Les nouveautés de Mon Espace et de Pulse, jour par jour.</p>
@@ -112,7 +113,7 @@ ${triees.map((j, i) => carteJour(j, i === 0)).join('\n')}
     contenu,
     large: true,
     site,
-    scripts: '<script src="/filtre.js" defer></script>',
+    scripts: '<script src="/filtre.js" defer></script>\n<script src="/maj.js" defer></script>',
   });
 }
 
@@ -257,6 +258,15 @@ function outilsTech(j) {
   </div>`;
 }
 
+// Bouton de l'accueil qui reprend les nouvelles journées du Google Doc. Masqué pour les visiteurs.
+function outilsMiseAJour() {
+  return `<div class="outils-tech outils-tech--accueil" data-maj hidden>
+    <span class="outils-tech__label">Équipe tech</span>
+    <button type="button" class="bouton focus">Mettre à jour le contenu</button>
+    <p class="outils-tech__statut" data-statut role="status" hidden></p>
+  </div>`;
+}
+
 export function pageAdmin(journees, site) {
   const contenu = `<h1>Équipe tech</h1>
   <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
@@ -271,7 +281,7 @@ export function pageAdmin(journees, site) {
 
   <div class="admin-carte" data-panneau hidden>
     <h2>Tu es connecté</h2>
-    <p class="discret">Ouvre une journée : un bouton « Ajouter une vidéo » apparaît sous la date.</p>
+    <p class="discret">Sur l'accueil, « Mettre à jour le contenu » reprend les nouvelles journées du Google Doc. Sur une journée, « Ajouter une vidéo » apparaît sous la date.</p>
     <div class="dialogue__actions">
       <a href="/" class="bouton focus" data-retour>Voir les journées</a>
       <button type="button" class="bouton bouton--secondaire focus" data-deconnexion>Se déconnecter</button>

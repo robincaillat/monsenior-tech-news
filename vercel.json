@@ -5,5 +5,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/mise-a-jour.js": {
+      "maxDuration": 300
+    }
+  }
 }
