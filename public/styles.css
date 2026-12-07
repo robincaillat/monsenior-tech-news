@@ -231,7 +231,6 @@ h1 {
 }
 .outils-tech[hidden] { display: none !important; }
 .outils-tech__label { font-size: 13px; font-weight: 700; color: var(--discret); text-transform: uppercase; letter-spacing: 0.04em; margin-right: auto; }
-.outils-tech--accueil { margin-bottom: 24px; }
 .outils-tech__statut { flex-basis: 100%; margin: 0; font-size: 14px; }
 .dialogue { width: min(560px, calc(100vw - 32px)); padding: 0; border: none; border-radius: 12px; background: transparent; }
 .dialogue::backdrop { background: rgb(0 20 40 / 0.45); }
