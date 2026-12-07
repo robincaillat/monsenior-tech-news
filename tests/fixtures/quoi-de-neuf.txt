@@ -1,0 +1,33 @@
+# Quoi de neuf
+Les changements notables, du plus récent au plus ancien. Écrit pour des équipes non techniques ; aucune ligne les jours sans changement.
+## 08/12/2026
+### Pulse · Export des contrats en CSV
+- Ce qui change : la liste des contrats s'exporte en CSV depuis le bouton « Exporter »
+- Pour qui : les équipes qui préparent les contrats
+### Mon Espace · Le CV peut être remplacé
+- Ce qui change : sur la carte CV, un bouton « Remplacer » permet d'envoyer une nouvelle version.
+- Le fichier précédent est supprimé.
+- Pour qui : Les candidats accueillants familiaux.
+- Pourquoi : Les candidats envoyaient souvent un CV obsolète.
+### Pulse · Titre sans contenu
+- Pour qui : personne.
+## 07/12/2026 – Pulse
+  - Pulse : dans la fiche d'un accueillant, l'onglet « Dossier » est désormais ouvert à tous les utilisateurs, quel que soit leur rôle ; il était auparavant réservé aux Super Admins.
+  - Pulse : l'onglet « Parcours » de la fiche accueillant reste réservé aux Super Admins (il s'agit toujours d'une maquette). L'ouverture de « Dossier » ne change pas les contrôles d'accès de l'API.
+## 30/11/2026 – Mon Espace et Pulse
+  - Mon Espace : le dossier s'enchaîne désormais question après question.
+  -   - Mon Espace : le bouton « Une question ? » ouvre un tiroir avec la photo de Louise et le numéro d'aide devient le 07 45 89 95 75.
+  - Pulse : dans l'estimation tarifaire, la recherche propose aussi les accueillants « sélectionnés ».
+  - Un changement sans produit.
+## 27/11/2026 – Mon Espace
+  - Mon Espace : sur l'accueil, les deux questions d'introduction sont centrées sur ordinateur.
+## 27/11/2026 – Pulse
+  - Pour un séjour temporaire, le nombre de jours est fixé à 30 par défaut et plafonné à 30, dans l'estimation comme dans le contrat.
+## 20/11/2026 – Mon Espace
+  - Trois témoignages défilent sur la page d'entrée.
+## 09/11 au 12/11/2026 – Pulse
+  - Filtre par propriétaire dans la file d'appel (Tous, Moi, Non attribué, un collègue).
+## 06/11/2026 – Pulse
+  - « Pilotage » est renommé « Dashboard » dans la navigation d'administration.
+## Fin octobre au 05/11/2026 (synthèse écrite à la main)
+  - Mon Espace : deux parcours d'entrée séparés.
