@@ -1,6 +1,376 @@
 {
   "journees": [
     {
+      "date": "2026-12-10",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Nouvel écran de connexion",
+          "ce_qui_change": "L'écran de connexion présente deux blocs : « Je connais MonSenior » avec le bouton « Se connecter » (code reçu par email) et « Je découvre MonSenior » avec le lien « Créer mon espace ». Le SMS reste possible avec le lien « Recevoir le code par SMS », et un encadré « Comment se connecter ? » explique les trois étapes. Après l'envoi du code, des conseils s'affichent sous « Vous ne voyez pas l'email ? » ou « Vous n'avez pas reçu le SMS ? ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Inscription préremplie après un compte inconnu",
+          "ce_qui_change": "Quand aucun compte ne correspond à l'email ou au numéro saisi, l'écran affiche « Aucun espace n'existe encore pour … Créez le vôtre en quelques étapes. » avec un lien « S'inscrire ». Le formulaire d'inscription reprend alors cet email ou ce numéro, si le champ est encore vide.",
+          "pour_qui": "Les candidats accueillants familiaux et les familles qui cherchent un accueil.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Trois suggestions en bas des ressources",
+          "ce_qui_change": "La liste « À découvrir aussi » en bas de chaque ressource propose au plus trois contenus choisis pour la page, avec leur photo. La mention « PDF » de la fiche métier disparaît, et « dossier de candidature » devient « dossier d'inscription » dans le bloc « Votre prochaine étape ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Fiche accueillant branchée sur la nouvelle API",
+          "ce_qui_change": "Dans la fiche d'un accueillant, le CV, la réponse « Comment avez-vous connu MonSenior » et le nom du partenaire sont lus aux nouveaux emplacements fournis par les services MonSenior. La mention « Déposé (fichier non consultable) » disparaît : le CV apparaît « Déposé » ou non renseigné.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "Suivre le nouveau format de l'API des services MonSenior, qui a renommé ou déplacé ces champs."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Les formulaires n'avancent plus seuls",
+          "ce_qui_change": "Dans les formulaires d'inscription des candidats et des familles, choisir une réponse ne fait plus passer à l'écran suivant : il faut cliquer sur « Continuer ». Dans la date de naissance, le curseur ne saute plus tout seul du jour au mois puis à l'année.",
+          "pour_qui": "Les candidats accueillants familiaux et les familles qui cherchent un accueil.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Connexion : message si aucun compte",
+          "ce_qui_change": "Avant d'envoyer le code, l'écran de connexion vérifie qu'un compte existe pour l'email ou le numéro saisi. Sinon, il affiche « Nous ne trouvons pas de compte avec cet email. Vérifiez votre saisie ou inscrivez-vous. » avec un lien « Je m'inscris ». Une personne déjà connectée qui revient sur cette page est renvoyée vers son espace, et une session expirée affiche « Votre session a expiré, recevez un nouveau code. »",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Accès direct à l'espace après inscription",
+          "ce_qui_change": "Après l'envoi du formulaire « Je souhaite accueillir », un nouveau candidat est connecté automatiquement : le bouton « Découvrir mon espace perso » ouvre directement son espace, sans code à saisir. Une personne déjà connue de MonSenior garde la connexion habituelle par code.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "Éviter de redemander un code de connexion juste après l'inscription (ticket PULSE-207)."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Profil modifiable ligne par ligne",
+          "ce_qui_change": "Dans « Mon profil », chaque information a son propre bouton « Modifier » (ou « Remplir » si elle est vide), qui ouvre un panneau à droite sur ordinateur et en bas sur mobile. Le bouton unique « Mettre à jour » disparaît, la civilité se choisit entre « Madame » et « Monsieur », et l'email ne se modifie toujours pas.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Onglet « Dossier » visible plus tôt",
+          "ce_qui_change": "L'onglet « Dossier » apparaît dès que les deux questions d'introduction sont répondues, sans attendre le lancement du module. Sur la page « Mon dossier », tant que le module n'est pas commencé, une fenêtre « Découvrez l'accueil familial » propose « Découvrir le module » ou « Plus tard » ; une fois fermée, elle ne revient plus sur cet appareil.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Nouvelle fin des pages Ressources",
+          "ce_qui_change": "En bas des pages ressources, un bloc « Votre prochaine étape » propose l'action suivante (par exemple « Rejoindre le programme » ou « Commencer le module d'intro »), puis une liste « À découvrir aussi » mène aux autres ressources. La page « Programme » présente ses trois étapes (Exploration, Agrément, Lancement) en frise numérotée.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "Séparer les actions suivantes du contenu des ressources (ticket PULSE-230)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "« Rejoindre le programme » ouvre le dossier",
+          "ce_qui_change": "Sur la page du module, le bouton principal « Renseigner mes informations » devient « Rejoindre le programme ». Ce bouton, comme celui de la page « Programme », ouvre désormais le dossier en vue classique (liste des sections) et non plus en mode une question par écran.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "changements": [
+        {
+          "produit": "pulse",
+          "titre": "Onglet « Dossier » ouvert à tous",
+          "ce_qui_change": "Dans la fiche d'un accueillant, l'onglet « Dossier » est désormais ouvert à tous les utilisateurs, quel que soit leur rôle. Il était auparavant réservé aux Super Admins et affichait une bannière « Bientôt disponible » aux autres. L'onglet « Parcours », encore à l'état de maquette, reste réservé aux Super Admins. Les contrôles d'accès de l'API ne changent pas.",
+          "pour_qui": "Les équipes qui suivent les candidats accueillants.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "changements": [
+        {
+          "produit": "pulse",
+          "titre": "File d'appel : deux onglets sur les vraies données",
+          "ce_qui_change": "La file d'appel des accueillants a deux onglets sur les vraies données, « Leads sans dossier » et « Leads avec dossier ». Ils remplacent les onglets de démonstration « Dossier en cours » et « Dossier complété », qui montraient des données fictives.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Un même tableau sur tous les onglets",
+          "ce_qui_change": "Le tableau de la file est le même partout : nom avec lien HubSpot, score final, avancement du dossier en pourcentage (« — » s'il n'est pas connu), dernière interaction, relance et action. La relance s'affiche en « Retard n j », « Aujourd'hui », « Demain » ou jour et date, et la dernière interaction en « 19/11 · il y a 7 j ». Sans date fournie, la case reste vide (« — »).",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Score minimum de 5 partout",
+          "ce_qui_change": "Le score minimum de 5 s'applique désormais à toutes les vues de la file (premier contact, à relancer, déjà contactés) et à tous les compteurs.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "« Dossier complet » seulement à 100 %",
+          "ce_qui_change": "L'accueil et l'entrée « Dossier » du menu n'affichent « Votre dossier est complet » que lorsque le taux d'avancement fourni par les services MonSenior atteint 100 %. Le contournement temporaire à cinq réponses est retiré.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "Ce taux est la source fiable de complétude du dossier."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Boutons du bas de la page « Programme »",
+          "ce_qui_change": "Sur la page « Programme » des ressources, les boutons du bas s'adaptent : « Retour à l'accueil » tant que les questions d'introduction ne sont pas répondues, « Rejoindre le programme » une fois le module démarré, sinon « Regarder un témoignage » et « Commencer le module d'intro ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Carte « Votre dossier est complet » redessinée",
+          "ce_qui_change": "Sur la page « Dossier », la carte « Votre dossier est complet » est redessinée, avec un badge « Complet » et un bloc « Prochaine étape » indiquant qu'une personne de l'équipe va rappeler.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Envoi du contrat en signature (test)",
+          "ce_qui_change": "Dans le contrat de prestation, un nouveau bouton « Envoyer en signature » transmet le contrat à DocuSign et affiche une confirmation ou un message d'erreur. Pour l'instant, il fonctionne en environnement de test et n'est visible que par l'équipe tech.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Nouveaux liens sur le Dashboard",
+          "ce_qui_change": "Le Dashboard affiche le lien réel de la « Boîte à outils RH » (Google Drive, qui remplace le lien provisoire) et un nouveau lien « Guichet IT&Digital » pour les demandes d'assistance (Jira Service Desk). Le logo de la barre latérale est aligné sur l'en-tête.",
+          "pour_qui": "Les équipes qui consultent le Dashboard.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "changements": [
+        {
+          "produit": "pulse",
+          "titre": "Statut d'accueillant reconnu quelle que soit l'écriture",
+          "ce_qui_change": "Le statut d'un accueillant est désormais reconnu quelle que soit son écriture (accents, espaces, tirets, majuscules ou minuscules, par exemple « Sélectionné MS »). Les accueillants agréés et sélectionnés restent ainsi proposés de façon fiable dans la recherche de l'estimation tarifaire et du contrat.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Contrat : identités et montants en toutes lettres",
+          "ce_qui_change": "Dans l'aperçu et le PDF du contrat, les identités de l'accueillant, de son conjoint et de la personne accueillie s'affichent en « Prénom - Nom » avec « Éventuellement nom d'épouse ». Les montants (frais d'accueil par jour et par mois, provision, avance, indemnité de mise à disposition) sont aussi écrits en toutes lettres. Les calculs ne changent pas.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Des boutons pour enchaîner les ressources",
+          "ce_qui_change": "En bas des ressources, des boutons proposent la suite : « Visiter une maison » et « Voir le témoignage » depuis le métier, « Découvrir le métier » depuis la visite, « Découvrir le module » depuis le témoignage, « Renseigner mes informations » et « Découvrir le programme » depuis le module, « Rejoindre le programme » une fois le module démarré.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Onglet « Dossier » et carte d'échange",
+          "ce_qui_change": "L'onglet « Dossier » n'apparaît plus tant que les questions d'introduction ne sont pas répondues, et la carte « Un échange avec l'équipe MonSenior » affiche « Vous allez être rappelé(e) » au lieu de « À venir ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Un mot rassurant sur l'envoi du CV",
+          "ce_qui_change": "Un texte d'aide « Nous ne contacterons personne sans votre accord » accompagne l'envoi du CV, à l'inscription accueillant et sur la carte « Enrichir mon dossier ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Le dossier s'enchaîne question après question",
+          "ce_qui_change": "Après chaque réponse, on passe à la prochaine question obligatoire sans réponse, y compris dans la section suivante. Le dossier se ferme seul sur la dernière question ou quand toutes les réponses obligatoires sont données, avec le message « Réponse enregistrée. Vous avez terminé la dernière question du dossier. »",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "La page « Dossier » repasse en vue classique",
+          "ce_qui_change": "La page « Dossier » affiche la liste des sections. L'écran de relecture et les écrans « Repères » entre deux questions disparaissent.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Les ressources passent à /ressources",
+          "ce_qui_change": "La page Ressources et toutes ses cartes passent à l'adresse /ressources, et les anciennes adresses /decouvrir y renvoient. Le guide « Les qualités d'un accueillant familial » n'a plus de carte.",
+          "pour_qui": "Tous les visiteurs de Mon Espace.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "L'accueil suit l'avancement réel du dossier",
+          "ce_qui_change": "Sur l'accueil, le lancement du module et l'avancement du dossier sont lus côté services MonSenior. Dès qu'une réponse hors inscription est donnée, la carte « Rejoindre le programme » devient « Votre dossier avance », avec un bouton « Continuer mon dossier ». Quand le dossier est complet, l'accueil affiche « Votre dossier est complet » avec « Relire mon dossier » et une carte CV. Les questions d'introduction déjà renseignées ne sont plus posées.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Le tiroir « Une question ? »",
+          "ce_qui_change": "Le bouton « Une question ? » ouvre un tiroir avec la photo de Louise (à droite sur ordinateur, en bas sur mobile), et le numéro d'aide devient le 07 45 89 95 75.",
+          "pour_qui": "Tous les visiteurs de Mon Espace.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Nouveaux événements de mesure d'audience",
+          "ce_qui_change": "De nouveaux événements (GA4 et GTM) suivent l'ouverture du mode focus du dossier, sa fermeture automatique et l'enregistrement de chaque réponse, y compris en cas d'erreur.",
+          "pour_qui": "Les équipes qui suivent l'audience de Mon Espace.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Les accueillants sélectionnés proposés aussi",
+          "ce_qui_change": "Dans l'estimation tarifaire et dans le contrat, la recherche d'accueillant propose aussi les accueillants au statut « sélectionné », en plus des accueillants agréés.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Un accueil en deux colonnes",
+          "ce_qui_change": "Sur ordinateur, l'accueil passe en deux colonnes 60/40, les deux questions d'introduction sont centrées et leurs compteurs « Question 1 sur 2 » disparaissent. Un bloc « Vos outils » (Découvrir le métier, vidéo d'intro, contact de l'équipe) s'ajoute sous « Ma prochaine étape ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Cartes de l'accueil cliquables sur mobile",
+          "ce_qui_change": "La carte « Rejoindre le programme » ajoute « C'est gratuit et sans engagement. ». Sur mobile, les cartes de l'accueil sont entièrement cliquables, et la carte témoignage reprend le vert du site.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Choisir l'accueillant dans l'estimation",
+          "ce_qui_change": "Dans l'estimation tarifaire, un nouveau champ « Accueillant familial agréé » permet de choisir l'accueillant, dont le nom est repris dans les coordonnées. La recherche ne propose plus que les accueillants agréés (étiquette « Agréé »), avec le message « Aucun accueillant agréé trouvé. » quand il n'y en a pas.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Séjour temporaire plafonné à 30 jours",
+          "ce_qui_change": "Pour un séjour temporaire, le nombre de jours est fixé à 30 par défaut et plafonné à 30, dans l'estimation comme dans le contrat.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "« Nom marital » et « Nom de naissance »",
+          "ce_qui_change": "Les libellés « Nom marital » et « Nom de naissance » remplacent « Nom », « Nom de jeune fille » et « Éventuellement Nom d'épouse » dans les formulaires, aperçus et PDF de contrat, ainsi que dans la fiche accueillant.",
+          "pour_qui": "Les équipes qui préparent les contrats.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Ressources : une bibliothèque de cinq cartes",
+          "ce_qui_change": "La page Ressources devient une bibliothèque de cinq cartes avec photo : module interactif, vidéo de présentation du métier, visite filmée de la maison de Catherine, témoignage vidéo de Virginie et fiche métier en PDF à garder ou imprimer. La chronologie « Mon parcours découverte » et le bloc « Guide » ne s'y affichent plus.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Connexion : une page de bienvenue commune",
+          "ce_qui_change": "Sur l'écran de connexion, le lien « Changer de méthode » passe sous le bouton d'envoi du code, et « Pas de compte, je m'inscris » mène à la page de bienvenue commune aux deux parcours. Le logo de la page d'inscription accueillant renvoie lui aussi vers cette page.",
+          "pour_qui": "Les candidats accueillants familiaux et les familles qui cherchent un accueil.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Une règle unique pour l'étape affichée",
+          "ce_qui_change": "Sur l'accueil, l'étape affichée dépend d'une règle unique (questions d'introduction, puis module lancé), la même que pour l'accès au dossier. Plusieurs libellés passent au masculin et au féminin (accueillant(e) familial(e), infirmier(ère)…).",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "File d'appel simplifiée",
+          "ce_qui_change": "La file d'appel des accueillants passe à un seul tableau : nom et lien HubSpot, score final seul, dernière interaction, prochaine relance et action. Les sous-scores se consultent dans le tiroir du lead. Dans les files de démonstration « Dossier en cours » et « Dossier complété », le tiroir montre l'avancement du dossier.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Appels manqués mieux comptés",
+          "ce_qui_change": "Dans la fiche d'un lead, la lecture des appels se relance seule en cas d'erreur, avec un bouton « Réessayer ». Les appels « Aucune réponse », « Mauvais numéro » et « Répondeur, message laissé » sont comptés comme appels manqués d'après HubSpot.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "L'accueil guide étape par étape",
+          "ce_qui_change": "La carte « Répondre aux questions » ouvre les deux questions d'introduction, puis viennent « Regarder le module » (avec photo et bouton « Lancer le module »), « Mon dossier » et « Entretien approfondi ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Le dossier s'ouvre après le module",
+          "ce_qui_change": "Le bouton « Commencer » du dossier reste grisé tant que le module n'a pas été lancé, et le lien « module visionné » permet de le lancer. Les personnes qui ont déjà commencé leur dossier gardent l'accès. Lancer le module depuis la page Ressources, où passe la chronologie « Mon parcours découverte », débloque aussi le dossier.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Boutons sans flèches",
+          "ce_qui_change": "Les flèches des boutons principaux et secondaires disparaissent dans toute l'application (règle de design 1.1). Le logo bicolore est repositionné.",
+          "pour_qui": "Tous les visiteurs de Mon Espace.",
+          "pourquoi": "À compléter."
+        }
+      ]
+    },
+    {
       "date": "2026-11-24",
       "changements": [
         {
