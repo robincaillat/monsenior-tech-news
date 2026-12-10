@@ -1,6 +1,39 @@
 {
   "journees": [
     {
+      "date": "2026-12-10",
+      "changements": [
+        {
+          "produit": "mon-espace",
+          "titre": "Nouvel écran de connexion",
+          "ce_qui_change": "L'écran de connexion présente deux blocs : « Je connais MonSenior » avec le bouton « Se connecter » (code reçu par email) et « Je découvre MonSenior » avec le lien « Créer mon espace ». Le SMS reste possible avec le lien « Recevoir le code par SMS », et un encadré « Comment se connecter ? » explique les trois étapes. Après l'envoi du code, des conseils s'affichent sous « Vous ne voyez pas l'email ? » ou « Vous n'avez pas reçu le SMS ? ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Inscription préremplie après un compte inconnu",
+          "ce_qui_change": "Quand aucun compte ne correspond à l'email ou au numéro saisi, l'écran affiche « Aucun espace n'existe encore pour … Créez le vôtre en quelques étapes. » avec un lien « S'inscrire ». Le formulaire d'inscription reprend alors cet email ou ce numéro, si le champ est encore vide.",
+          "pour_qui": "Les candidats accueillants familiaux et les familles qui cherchent un accueil.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Trois suggestions en bas des ressources",
+          "ce_qui_change": "La liste « À découvrir aussi » en bas de chaque ressource propose au plus trois contenus choisis pour la page, avec leur photo. La mention « PDF » de la fiche métier disparaît, et « dossier de candidature » devient « dossier d'inscription » dans le bloc « Votre prochaine étape ».",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "pulse",
+          "titre": "Fiche accueillant branchée sur la nouvelle API",
+          "ce_qui_change": "Dans la fiche d'un accueillant, le CV, la réponse « Comment avez-vous connu MonSenior » et le nom du partenaire sont lus aux nouveaux emplacements fournis par les services MonSenior. La mention « Déposé (fichier non consultable) » disparaît : le CV apparaît « Déposé » ou non renseigné.",
+          "pour_qui": "Les équipes qui appellent les candidats.",
+          "pourquoi": "Suivre le nouveau format de l'API des services MonSenior, qui a renommé ou déplacé ces champs."
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "changements": [
         {
@@ -9,6 +42,41 @@
           "ce_qui_change": "Dans les formulaires d'inscription des candidats et des familles, choisir une réponse ne fait plus passer à l'écran suivant : il faut cliquer sur « Continuer ». Dans la date de naissance, le curseur ne saute plus tout seul du jour au mois puis à l'année.",
           "pour_qui": "Les candidats accueillants familiaux et les familles qui cherchent un accueil.",
           "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Connexion : message si aucun compte",
+          "ce_qui_change": "Avant d'envoyer le code, l'écran de connexion vérifie qu'un compte existe pour l'email ou le numéro saisi. Sinon, il affiche « Nous ne trouvons pas de compte avec cet email. Vérifiez votre saisie ou inscrivez-vous. » avec un lien « Je m'inscris ». Une personne déjà connectée qui revient sur cette page est renvoyée vers son espace, et une session expirée affiche « Votre session a expiré, recevez un nouveau code. »",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Accès direct à l'espace après inscription",
+          "ce_qui_change": "Après l'envoi du formulaire « Je souhaite accueillir », un nouveau candidat est connecté automatiquement : le bouton « Découvrir mon espace perso » ouvre directement son espace, sans code à saisir. Une personne déjà connue de MonSenior garde la connexion habituelle par code.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "Éviter de redemander un code de connexion juste après l'inscription (ticket PULSE-207)."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Profil modifiable ligne par ligne",
+          "ce_qui_change": "Dans « Mon profil », chaque information a son propre bouton « Modifier » (ou « Remplir » si elle est vide), qui ouvre un panneau à droite sur ordinateur et en bas sur mobile. Le bouton unique « Mettre à jour » disparaît, la civilité se choisit entre « Madame » et « Monsieur », et l'email ne se modifie toujours pas.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Onglet « Dossier » visible plus tôt",
+          "ce_qui_change": "L'onglet « Dossier » apparaît dès que les deux questions d'introduction sont répondues, sans attendre le lancement du module. Sur la page « Mon dossier », tant que le module n'est pas commencé, une fenêtre « Découvrez l'accueil familial » propose « Découvrir le module » ou « Plus tard » ; une fois fermée, elle ne revient plus sur cet appareil.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "À compléter."
+        },
+        {
+          "produit": "mon-espace",
+          "titre": "Nouvelle fin des pages Ressources",
+          "ce_qui_change": "En bas des pages ressources, un bloc « Votre prochaine étape » propose l'action suivante (par exemple « Rejoindre le programme » ou « Commencer le module d'intro »), puis une liste « À découvrir aussi » mène aux autres ressources. La page « Programme » présente ses trois étapes (Exploration, Agrément, Lancement) en frise numérotée.",
+          "pour_qui": "Les candidats accueillants familiaux.",
+          "pourquoi": "Séparer les actions suivantes du contenu des ressources (ticket PULSE-230)."
         }
       ]
     },
