@@ -4,17 +4,19 @@ import { productConfig, productRank } from '../data/config'
 import { longDate } from '../data/dates'
 import type { Day, PR } from '../data/types'
 import { track } from '../analytics'
-import { Dot, InlineMd, plural } from '../components/ui'
+import { Dot, plural } from '../components/ui'
 import { Main, NotFound, Skeleton, WithModel } from '../components/states'
 import { prPath, ticketPath } from '../paths'
 
 function DaySkeleton() {
   return (
-    <Main narrow className="gap-10">
+    <Main className="gap-10">
       <Skeleton className="h-11 w-48" />
       <Skeleton className="h-14 w-96 max-w-full" />
-      <Skeleton className="h-56" />
-      <Skeleton className="h-40" />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[7fr_3fr]">
+        <Skeleton className="h-96" />
+        <Skeleton className="h-72" />
+      </div>
     </Main>
   )
 }
@@ -52,16 +54,11 @@ function PrCard({ pr }: { pr: PR }) {
     <article className="flex flex-col gap-4 rounded-xl bg-card p-5 shadow-card sm:p-6">
       {head}
       {items.length > 0 && (
-        <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5 text-base leading-[1.65]">
+        // Sujets seuls : le texte détaillé est sur la page PR.
+        <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-normal">
           {items.map((it, i) => (
-            <li key={i}>
-              {it.text ? (
-                <>
-                  <strong>{it.topic}</strong> : <InlineMd>{it.text}</InlineMd>
-                </>
-              ) : (
-                it.topic
-              )}
+            <li key={i} className="font-semibold">
+              {it.topic}
             </li>
           ))}
         </ul>
@@ -126,7 +123,7 @@ function DayView({ day }: { day: Day }) {
   const empty = day.prs.length === 0 && day.tickets.length === 0
 
   return (
-    <Main narrow className="gap-10">
+    <Main className="gap-10">
       <div className="flex flex-col gap-4">
         <Link to="/" className="inline-flex min-h-11 items-center self-start text-sm font-semibold">
           ← Toutes les journées
@@ -149,12 +146,18 @@ function DayView({ day }: { day: Day }) {
         </div>
       )}
 
-      {ordered.map((p) => (
-        <ProductSection key={p} produit={p} prs={groups.get(p)!} />
-      ))}
+      {!empty && (
+        // 70 % pour les PR, 30 % pour les tickets ; une seule colonne sous 1024px.
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-8">
+          <div className="flex min-w-0 flex-col gap-10">
+            {ordered.map((p) => (
+              <ProductSection key={p} produit={p} prs={groups.get(p)!} />
+            ))}
+            {ordered.length === 0 && <p className="m-0 text-muted">Aucune PR mergée ce jour-là.</p>}
+          </div>
 
       {day.tickets.length > 0 && (
-        <section aria-labelledby="tk" className="flex flex-col gap-4">
+        <section aria-labelledby="tk" className="flex min-w-0 flex-col gap-4">
           <h2 id="tk" className="m-0 text-xl font-extrabold">
             Tickets passés en production
           </h2>
@@ -163,15 +166,17 @@ function DayView({ day }: { day: Day }) {
               <li key={t.cle} className={i < day.tickets.length - 1 ? 'border-b border-line-soft' : ''}>
                 <Link
                   to={ticketPath(t.cle)}
-                  className="row-link flex min-h-11 flex-wrap items-baseline gap-x-4 gap-y-1 px-6 py-3.5 text-ink no-underline hover:text-ink"
+                  className="row-link flex min-h-11 flex-col gap-1 px-5 py-3.5 text-ink no-underline hover:text-ink"
                 >
-                  <span className="tabular flex-[0_0_96px] text-[13px] font-bold text-indigo">{t.cle}</span>
-                  <span className="flex-[1_1_300px] text-[15px] leading-normal">{t.titre || '—'}</span>
+                  <span className="tabular text-[13px] font-bold text-indigo">{t.cle}</span>
+                  <span className="text-sm leading-[1.45]">{t.titre || '—'}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
+      )}
+        </div>
       )}
     </Main>
   )
