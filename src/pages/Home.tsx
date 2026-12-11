@@ -123,7 +123,8 @@ export function Home() {
           <Main className="gap-6 pt-10">
             {/* La vitrine occupe 90 % de l'écran : les 10 % restants laissent voir la suite. */}
             <div className="hero flex flex-col gap-8">
-              <h1 className="m-0 text-[36px] leading-[1.1] font-extrabold sm:text-[44px]">Les nouveautés tech</h1>
+              {/* Titre gardé pour les lecteurs d'écran : il est affiché dans la barre du haut. */}
+              <h1 className="sr-only">Les nouveautés tech</h1>
               {latest && <Banner day={latest} />}
             </div>
             {rest.length > 0 && (
