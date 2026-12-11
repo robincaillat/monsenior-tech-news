@@ -2,11 +2,13 @@ import { productConfig, productRank } from './config'
 import { isValidDay, splitDateTime } from './dates'
 import { displayTitle, parseDescription, splitList } from './parse'
 import type { Day, DayStatus, DayTopic, PR, RawPR, RawTicket, Ticket } from './types'
-import { dashboardRows, type DashboardFilters, type DashboardRow } from './dashboard'
+import { allPoles, dashboardRows, type DashboardFilters, type DashboardRow } from './dashboard'
 
 export interface Model {
   prs: PR[]
   tickets: Ticket[]
+  /** Pôles cités par les tickets, triés. */
+  poles: string[]
   /** Toutes les journées qui ont au moins une PR ou un ticket, de la plus récente à la plus ancienne. */
   getDays(): Day[]
   /**
@@ -140,6 +142,7 @@ export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[]): Model {
   return {
     prs,
     tickets,
+    poles: allPoles(tickets),
     getDays: () => dayKeys.map(makeDay),
     getDay(date) {
       if (!isValidDay(date) || !minDay || date < minDay || date > maxDay) return null

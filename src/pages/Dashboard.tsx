@@ -2,9 +2,9 @@ import { X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PRODUCTS } from '../data/config'
-import type { TypeFilter } from '../data/dashboard'
+import { groupByPole, type DashboardRow, type TypeFilter } from '../data/dashboard'
 import type { Model } from '../data/model'
-import { StatusBadge, plural } from '../components/ui'
+import { StatusBadge } from '../components/ui'
 import { Main, Skeleton, WithModel } from '../components/states'
 
 const PAGE = 50
@@ -20,24 +20,9 @@ function DashboardSkeleton() {
   return (
     <Main className="gap-8 pt-10">
       <Skeleton className="h-12 w-60" />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-28" />
-        ))}
-      </div>
       <Skeleton className="h-24" />
       <Skeleton className="h-[480px]" />
     </Main>
-  )
-}
-
-function Kpi({ label, value, sub }: { label: string; value: number; sub?: string }) {
-  return (
-    <div className="flex flex-col gap-1 rounded-xl bg-card p-5 shadow-card">
-      <span className="text-[13px] font-semibold text-muted">{label}</span>
-      <span className="tabular text-4xl font-extrabold tracking-[-0.02em]">{value}</span>
-      {sub && <span className="tabular text-xs font-medium text-muted">{sub}</span>}
-    </div>
   )
 }
 
@@ -56,12 +41,42 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   )
 }
 
+function Row({ r, last }: { r: DashboardRow; last: boolean }) {
+  const td = `px-4 ${last ? '' : 'border-b border-line-soft'}`
+  return (
+    <tr className="transition-[background-color] duration-150 ease-out hover:bg-page/60">
+      <td className={`${td} py-1`}>
+        {r.kind === 'pr' ? (
+          <span className="rounded-md bg-navy px-2.5 py-1 text-xs font-bold text-white">PR</span>
+        ) : (
+          <span className="rounded-md bg-indigo-bg px-2.5 py-1 text-xs font-bold text-indigo">Ticket</span>
+        )}
+      </td>
+      <th scope="row" className={`${td} tabular py-1 text-left font-bold`}>
+        <Link to={r.href} className="inline-flex min-h-11 items-center">
+          {r.ref}
+        </Link>
+      </th>
+      <td className={`${td} py-3 leading-[1.45]`}>{r.titre || '—'}</td>
+      <td className={`${td} py-3`}>{r.produit || '—'}</td>
+      <td className={`${td} py-3 text-[13px] leading-[1.45]`}>{r.poles.length ? r.poles.join(', ') : '—'}</td>
+      <td className={`${td} py-3`}>
+        <StatusBadge statut={r.statut} />
+      </td>
+      <td className={`${td} tabular py-3 text-[13px] text-muted`}>{r.liens}</td>
+      <td className={`${td} tabular py-3 text-right whitespace-nowrap text-muted`}>{r.date}</td>
+    </tr>
+  )
+}
+
 function DashboardView({ model }: { model: Model }) {
   const [params, setParams] = useSearchParams()
   const type = (['pr', 'ticket'].includes(params.get('type') ?? '') ? params.get('type') : 'all') as TypeFilter
   const produit = params.get('produit') || 'all'
   const q = params.get('q') ?? ''
   const epic = params.get('epic') ?? ''
+  const pole = params.get('pole') || 'all'
+  const grouped = params.get('groupe') === 'pole'
   const [limit, setLimit] = useState(PAGE)
 
   const set = (key: string, value: string, def = 'all') => {
@@ -71,38 +86,21 @@ function DashboardView({ model }: { model: Model }) {
     setParams(next, { replace: true })
   }
 
-  const rows = useMemo(() => model.getDashboardRows({ type, produit, q, epic }), [model, type, produit, q, epic])
+  const rows = useMemo(() => model.getDashboardRows({ type, produit, q, epic, pole }), [model, type, produit, q, epic, pole])
   const total = model.prs.length + model.tickets.length
-  useEffect(() => setLimit(PAGE), [type, produit, q, epic])
-
-  const kpi = useMemo(() => {
-    const byProduct = (id: string) => model.prs.filter((p) => p.produit === id).length
-    const count = (key: 'type' | 'statut', v: string) => model.tickets.filter((t) => t[key] === v).length
-    return {
-      prSub: PRODUCTS.map((p) => p.id)
-        .sort((a, b) => a.localeCompare(b, 'fr'))
-        .map((id) => `${id} ${byProduct(id)}`)
-        .join(' · '),
-      ticketSub: `${plural(count('type', 'Story'), 'story', 'stories')} · ${plural(count('type', 'Bug'), 'bug', 'bugs')}`,
-      prod: count('statut', 'Production'),
-      done: count('statut', 'Terminé'),
-    }
-  }, [model])
+  useEffect(() => {
+    setLimit(PAGE)
+  }, [type, produit, q, epic, pole])
 
   const epicTitle = epic ? model.tickets.find((t) => t.epicCle === epic)?.epicTitre : ''
-  const shown = rows.slice(0, limit)
+  // Regroupé, tout s'affiche : couper au milieu d'un groupe serait trompeur.
+  const shown = grouped ? rows : rows.slice(0, limit)
+  const groups = grouped ? groupByPole(rows) : [{ pole: undefined, rows: shown }]
   const th = 'px-4 py-3 text-left text-[11px] font-semibold tracking-[0.06em] text-muted uppercase border-b border-line-soft'
 
   return (
     <Main className="gap-8 pt-10">
       <h1 className="m-0 text-[32px] leading-[1.1] font-extrabold sm:text-[40px]">Dashboard</h1>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
-        <Kpi label="PR mergées" value={model.prs.length} sub={kpi.prSub} />
-        <Kpi label="Tickets" value={model.tickets.length} sub={kpi.ticketSub} />
-        <Kpi label="Tickets en Production" value={kpi.prod} />
-        <Kpi label="Tickets Terminé" value={kpi.done} />
-      </div>
 
       <section aria-labelledby="liste" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -138,6 +136,22 @@ function DashboardView({ model }: { model: Model }) {
               </Chip>
             ))}
           </div>
+          {model.poles.length > 0 && (
+            <div role="group" aria-label="Pôle" className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-muted">Pôle</span>
+              {[['all', 'Tous'], ...model.poles.map((p) => [p, p]), ['none', 'Non renseigné']].map(([id, label]) => (
+                <Chip key={id} on={pole === id} onClick={() => set('pole', id)}>
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          )}
+          <div role="group" aria-label="Affichage" className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-muted">Affichage</span>
+            <Chip on={grouped} onClick={() => set('groupe', grouped ? '' : 'pole', '')}>
+              Regrouper par pôle
+            </Chip>
+          </div>
           {epic && (
             <div role="group" aria-label="Epic" className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-muted">Epic</span>
@@ -156,53 +170,46 @@ function DashboardView({ model }: { model: Model }) {
         </div>
 
         <div className="overflow-x-auto rounded-xl bg-card shadow-card">
-          <table className="w-full min-w-[960px] border-separate border-spacing-0 text-sm">
+          <table className="w-full min-w-[1040px] border-separate border-spacing-0 text-sm">
             <thead>
               <tr>
                 <th scope="col" className={`${th} w-[8%]`}>Type</th>
                 <th scope="col" className={`${th} w-[15%]`}>Référence</th>
-                <th scope="col" className={`${th} w-[37%]`}>Titre</th>
-                <th scope="col" className={`${th} w-[11%]`}>Produit</th>
-                <th scope="col" className={`${th} w-[11%]`}>Statut</th>
+                <th scope="col" className={`${th} w-[31%]`}>Titre</th>
+                <th scope="col" className={`${th} w-[10%]`}>Produit</th>
+                <th scope="col" className={`${th} w-[10%]`}>Pôle</th>
+                <th scope="col" className={`${th} w-[10%]`}>Statut</th>
                 <th scope="col" className={`${th} w-[8%]`}>Liens</th>
                 <th scope="col" className={`${th} w-[10%] text-right`}>Date</th>
               </tr>
             </thead>
-            <tbody>
-              {shown.map((r, i) => {
-                const td = `px-4 ${i < shown.length - 1 ? 'border-b border-line-soft' : ''}`
-                return (
-                  <tr key={`${r.kind}-${r.id}`} className="transition-[background-color] duration-150 ease-out hover:bg-page/60">
-                    <td className={`${td} py-1`}>
-                      {r.kind === 'pr' ? (
-                        <span className="rounded-md bg-navy px-2.5 py-1 text-xs font-bold text-white">PR</span>
-                      ) : (
-                        <span className="rounded-md bg-indigo-bg px-2.5 py-1 text-xs font-bold text-indigo">Ticket</span>
-                      )}
-                    </td>
-                    <th scope="row" className={`${td} tabular py-1 text-left font-bold`}>
-                      <Link to={r.href} className="inline-flex min-h-11 items-center">
-                        {r.ref}
-                      </Link>
+            {groups.map((g, gi) => (
+              <tbody key={g.pole === undefined ? 'all' : (g.pole ?? '∅')}>
+                {g.pole !== undefined && (
+                  <tr>
+                    <th
+                      scope="colgroup"
+                      colSpan={8}
+                      className={`bg-page px-4 py-2.5 text-left text-[13px] font-bold ${gi > 0 ? 'border-t border-line' : ''} border-b border-line-soft`}
+                    >
+                      {g.pole ?? 'Pôle non renseigné'} <span className="tabular font-semibold text-muted">· {g.rows.length}</span>
                     </th>
-                    <td className={`${td} py-3 leading-[1.45]`}>{r.titre || '—'}</td>
-                    <td className={`${td} py-3`}>{r.produit || '—'}</td>
-                    <td className={`${td} py-3`}>
-                      <StatusBadge statut={r.statut} />
-                    </td>
-                    <td className={`${td} tabular py-3 text-[13px] text-muted`}>{r.liens}</td>
-                    <td className={`${td} tabular py-3 text-right whitespace-nowrap text-muted`}>{r.date}</td>
                   </tr>
-                )
-              })}
-              {rows.length === 0 && (
+                )}
+                {g.rows.map((r, i) => (
+                  <Row key={`${r.kind}-${r.id}`} r={r} last={i === g.rows.length - 1} />
+                ))}
+              </tbody>
+            ))}
+            {rows.length === 0 && (
+              <tbody>
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-muted">
+                  <td colSpan={8} className="px-4 py-8 text-center text-muted">
                     Aucune ligne ne correspond à ces filtres.
                   </td>
                 </tr>
-              )}
-            </tbody>
+              </tbody>
+            )}
           </table>
         </div>
 

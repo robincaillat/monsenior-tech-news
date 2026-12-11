@@ -78,7 +78,16 @@ function TicketView({ ticket, model }: { ticket: Ticket; model: Model }) {
         <Meta label="Date de production">
           <span className="tabular">{ticket.dateProduction ? fullDateTime(ticket.dateProduction) : '—'}</span>
         </Meta>
-        <Meta label="Pôle">{ticket.pole || '—'}</Meta>
+        <Meta label="Pôle">
+          {ticket.poles.length
+            ? ticket.poles.map((p, i) => (
+                <span key={p}>
+                  {i > 0 && ', '}
+                  <Link to={`/dashboard?pole=${encodeURIComponent(p)}`}>{p}</Link>
+                </span>
+              ))
+            : '—'}
+        </Meta>
         <Meta label="Epic" wide>
           {ticket.epicCle || ticket.epicTitre ? (
             <>

@@ -39,7 +39,7 @@ function Banner({ day }: { day: Day }) {
   return (
     <Link
       to={dayPath(day.date)}
-      className="card-link flex flex-wrap items-stretch gap-x-12 gap-y-6 rounded-2xl bg-navy p-6 text-white no-underline hover:text-white sm:p-10"
+      className="card-link flex flex-1 flex-wrap items-stretch gap-x-12 gap-y-6 rounded-2xl bg-navy p-6 text-white no-underline hover:text-white sm:p-10"
     >
       <div className="flex flex-[1_1_280px] flex-col justify-between gap-6">
         <div className="flex flex-col gap-2">
@@ -50,7 +50,7 @@ function Banner({ day }: { day: Day }) {
         </div>
         <span className="inline-flex h-11 items-center self-start rounded-lg bg-white px-[18px] text-sm font-bold text-navy">Lire la journée</span>
       </div>
-      <ul className="m-0 flex flex-[1_1_360px] list-none flex-col p-0">
+      <ul className="m-0 flex flex-[1_1_360px] list-none flex-col justify-center p-0">
         {pickTopics(day.topics, 6).map((t, i, list) => (
           <li
             key={`${t.produit}-${t.topic}`}
@@ -120,9 +120,12 @@ export function Home() {
         const latest = days.find((d) => d.status === 'full')
         const rest = days.filter((d) => d !== latest)
         return (
-          <Main className="gap-12 pt-10 sm:pt-12">
-            <h1 className="m-0 text-[36px] leading-[1.1] font-extrabold sm:text-[44px]">Les nouveautés tech</h1>
-            {latest && <Banner day={latest} />}
+          <Main className="gap-6 pt-10">
+            {/* La vitrine occupe 90 % de l'écran : les 10 % restants laissent voir la suite. */}
+            <div className="hero flex flex-col gap-8">
+              <h1 className="m-0 text-[36px] leading-[1.1] font-extrabold sm:text-[44px]">Les nouveautés tech</h1>
+              {latest && <Banner day={latest} />}
+            </div>
             {rest.length > 0 && (
               <section aria-labelledby="avant" className="flex flex-col gap-4">
                 <h2 id="avant" className="m-0 text-xl font-extrabold">

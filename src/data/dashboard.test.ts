@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureModel } from './fixtures'
-import { normalize } from './dashboard'
+import { groupByPole, normalize } from './dashboard'
 
 const m = fixtureModel()
 
@@ -44,5 +44,34 @@ describe('getDashboardRows', () => {
   })
   it('normalise', () => {
     expect(normalize('Évènement Été')).toBe('evenement ete')
+  })
+})
+
+describe('pôles', () => {
+  it('liste les pôles cités, triés', () => {
+    expect(m.poles).toEqual(['OPS – AF', 'OPS – BNF'])
+  })
+  it('filtre un ticket à plusieurs pôles sur chacun', () => {
+    const af = m.getDashboardRows({ type: 'ticket', pole: 'OPS – AF' }).map((r) => r.id)
+    const bnf = m.getDashboardRows({ type: 'ticket', pole: 'OPS – BNF' }).map((r) => r.id)
+    expect(af).toContain('PULSE-233')
+    expect(bnf).toContain('PULSE-233')
+    expect(bnf).not.toContain('PULSE-232')
+  })
+  it('donne à une PR les pôles de ses tickets liés', () => {
+    const pr = m.getDashboardRows({ type: 'pr' }).find((r) => r.id === 'monsenior-mon-espace#38')!
+    expect(pr.poles).toEqual(['OPS – AF', 'OPS – BNF'])
+    expect(m.getDashboardRows({ type: 'pr', pole: 'OPS – BNF' }).map((r) => r.id)).toContain('monsenior-mon-espace#38')
+  })
+  it('isole les lignes sans pôle', () => {
+    const ids = m.getDashboardRows({ pole: 'none' }).map((r) => r.id)
+    expect(ids).toContain('PULSE-96')
+    expect(ids).toContain('hub#83')
+    expect(ids).not.toContain('PULSE-232')
+  })
+  it('regroupe par pôle, sans-pôle en dernier', () => {
+    const groups = groupByPole(m.getDashboardRows({ type: 'ticket' }))
+    expect(groups.map((g) => g.pole)).toEqual(['OPS – AF', 'OPS – BNF', null])
+    expect(groups[1].rows.map((r) => r.id)).toEqual(['PULSE-233', 'PULSE-220'])
   })
 })

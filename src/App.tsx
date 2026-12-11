@@ -10,7 +10,12 @@ import { TicketPage } from './pages/TicketPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Accolades obligatoires : dans les navigateurs récents, scrollTo renvoie une
+  // promesse, que React prendrait pour une fonction de nettoyage et ferait planter
+  // le changement de page.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return null
 }
 

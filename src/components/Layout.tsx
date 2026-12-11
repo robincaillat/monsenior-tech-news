@@ -10,14 +10,14 @@ export function Layout() {
   const onDashboard = pathname.startsWith('/dashboard')
   return (
     <div className="min-h-screen bg-page text-ink">
-      <header className="bg-card border-b border-line">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 px-5 sm:px-8">
-          <a href="/" className="flex items-center gap-4 py-4 no-underline" aria-label="Quoi de neuf, accueil">
-            <span className="text-xl font-extrabold tracking-[-0.02em] text-navy">MonSenior</span>
+      <header className="box-content border-b border-line bg-card">
+        <div className="mx-auto flex h-[var(--header-h)] max-w-[1200px] flex-wrap items-center justify-between gap-x-4 px-5 sm:flex-nowrap sm:px-8">
+          <a href="/" className="flex h-[var(--header-row)] items-center gap-4 no-underline" aria-label="MonSenior, Quoi de neuf : accueil">
+            <img src="/logo.svg" alt="" width={124} height={24} className="block h-6 w-auto" />
             <span aria-hidden="true" className="h-6 w-px bg-line" />
             <span className="text-sm font-semibold text-muted">Quoi de neuf</span>
           </a>
-          <nav aria-label="Vues" className="flex gap-6 self-stretch text-sm font-semibold">
+          <nav aria-label="Vues" className="flex h-11 gap-6 self-end text-sm font-semibold sm:h-auto sm:self-stretch">
             <NavLink to="/" className={() => tab(!onDashboard)} aria-current={!onDashboard ? 'page' : undefined}>
               Journées
             </NavLink>

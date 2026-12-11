@@ -26,6 +26,18 @@
   --shadow-ring: 0 0 0 1px hsl(225 16% 86%);
 }
 
+/* Hauteur de la barre du haut : une ligne en grand écran, deux sur mobile. */
+:root {
+  --header-row: 56px;
+  --header-h: calc(var(--header-row) + 44px);
+}
+@media (width >= 40rem) {
+  :root {
+    --header-row: 64px;
+    --header-h: 64px;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-page);
@@ -63,6 +75,11 @@
 }
 
 @layer components {
+  /* 90 % de l'écran moins la barre du haut et la marge haute de la page (40px). */
+  .hero {
+    min-height: calc(90vh - var(--header-h) - 41px);
+    min-height: calc(90svh - var(--header-h) - 41px);
+  }
   .card-link {
     transition: box-shadow 150ms ease-out;
   }
