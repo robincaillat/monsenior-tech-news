@@ -1,86 +1,46 @@
-# Quoi de neuf MonSenior
+# Quoi de neuf · MonSenior
 
-Les nouveautés de Mon Espace et de Pulse, jour par jour. Site statique, sans base de données ni framework.
+Le Product Blog interne : ce qui change dans Mon Espace et Pulse, jour par jour, plus un Dashboard qui croise PR GitHub et tickets Jira.
 
-## Publier une journée
+Le site lit le Google Sheet de suivi à chaque visite (via opensheet). Rien à publier à la main, aucun backend.
 
-1. Ouvrir `data/journees.json`.
-2. Ajouter une entrée dans la liste `journees` :
-
-```json
-{
-  "date": "2026-11-24",
-  "changements": [
-    {
-      "produit": "pulse",
-      "titre": "Titre court du changement",
-      "ce_qui_change": "Ce que l'équipe verra de différent.",
-      "pour_qui": "Qui est concerné.",
-      "pourquoi": "Pourquoi on l'a fait, en une phrase."
-    }
-  ],
-  "video": {
-    "url": "https://…/demo.mp4",
-    "legende": "Démo : …",
-    "duree": "1:20"
-  }
-}
-```
-
-3. Commiter sur `main`. Vercel reconstruit et publie tout seul.
-
-Règles :
-
-- `produit` vaut `mon-espace` ou `pulse`.
-- `video` est facultatif. Sans vidéo, aucun bloc vidéo n'apparaît.
-- L'ordre des entrées dans le fichier n'a pas d'importance : le site trie du plus récent au plus ancien.
-- Si une entrée est invalide (date manquante, produit inconnu, texte vide…), la construction échoue et le message dit quelle entrée et quel champ corriger. Le site en ligne reste alors sur la version précédente.
-
-Le lien « Une question ? » du pied de page se règle dans `data/site.json` (`"contact": "mailto:…"` ou une URL Slack).
-
-## Ajouter une vidéo (espace Équipe tech)
-
-Le lien « Équipe tech » en pied de page mène à `/admin`, qui sert uniquement à se connecter (mot de passe partagé, session de 7 jours) puis ramène à la page d'origine. Une fois connecté, chaque page jour affiche sous la date un encadré « Équipe tech » avec « Ajouter une vidéo », ou « Remplacer la vidéo » et « Retirer la vidéo ». Le formulaire s'ouvre dans une fenêtre : vidéo, légende. La vidéo part directement sur Cloudinary et la durée est calculée toute seule. Le site enregistre ensuite la journée dans `data/journees.json` par un commit sur GitHub, et Vercel republie en une minute environ.
-
-Variables d'environnement à régler dans Vercel (Settings → Environment Variables) :
-
-| Variable | Valeur |
-| --- | --- |
-| `ADMIN_PASSWORD` | Mot de passe partagé de l'équipe tech. Le changer déconnecte tout le monde. |
-| `SESSION_SECRET` | Longue chaîne aléatoire, par exemple `openssl rand -hex 32`. |
-| `CLOUDINARY_CLOUD_NAME` | Nom du compte Cloudinary (tableau de bord Cloudinary). |
-| `CLOUDINARY_API_KEY` | Clé API Cloudinary. |
-| `CLOUDINARY_API_SECRET` | Secret API Cloudinary. Il ne quitte jamais le serveur. |
-| `GITHUB_TOKEN` | Jeton GitHub « fine-grained » limité à ce dépôt, permission Contents en lecture et écriture. |
-| `GITHUB_REPO` | `robincaillat/monsenior-tech-news` |
-| `GITHUB_BRANCH` | Facultatif, `main` par défaut. |
-
-Pour tester l'espace en local : `npx vercel dev` (les routes `/api` ne tournent pas avec un simple serveur de fichiers).
+La spec complète est dans [`docs/SPEC.md`](docs/SPEC.md) et les maquettes dans [`docs/designs/`](docs/designs/).
 
 ## Développer
 
 ```bash
 npm install
-npm run build   # génère dist/
-npm test        # construit le site d'exemple et le vérifie dans Chromium
+npm run dev        # serveur local
+npm test           # tests unitaires de la couche données
+npm run build      # vérifie les types puis génère dist/
 ```
 
-Pour les tests sur une nouvelle machine : `npx playwright install chromium`.
+## Où est quoi
 
-## Organisation
-
-| Fichier | Rôle |
+| Dossier | Rôle |
 | --- | --- |
-| `src/donnees.js` | Lit et valide `journees.json` |
-| `src/journees.js` | Tri, jour précédent / suivant, regroupement par produit, dates en français |
-| `src/rendu.js` | Gabarits HTML : accueil, page jour, 404 |
-| `src/build.js` | Écrit `dist/index.html` et `dist/jour/AAAA-MM-JJ.html` |
-| `public/` | CSS, logo, script du filtre et de l'espace Équipe tech, copiés tels quels |
-| `api/` | Fonctions Vercel : connexion, signature Cloudinary, ajout et retrait de vidéo |
-| `tests/` | Tests de bout en bout sur un jeu de données d'exemple |
+| `src/data/` | Couche données : chargement des JSON, parsing des descriptions, rapprochement PR ↔ tickets, journées, lignes du Dashboard. Toute la logique des sections 4.4 à 4.8 de la spec, avec ses tests. |
+| `src/data/config.ts` | URL des sources et table des produits (ordre, couleurs, produit technique ou non). Un nouveau produit s'ajoute ici. |
+| `src/pages/` | Les cinq écrans : grille, journée, PR, ticket, Dashboard. |
+| `src/components/` | Barre du haut, états de chargement / erreur / 404, badges et rendu Markdown. |
+| `tests/fixtures/` | Jeu de données de test, tiré des maquettes. |
 
-Adresses : `/` pour l'accueil, `/?produit=pulse` pour une vue filtrée, `/jour/2026-11-20` pour une journée.
+## Adresses
 
-## Hébergement Vercel
+| Route | Écran |
+| --- | --- |
+| `/` | Grille des journées |
+| `/jours/2026-12-10` | Journée |
+| `/prs/monsenior-pulse/38` | PR |
+| `/tickets/PULSE-232` | Ticket |
+| `/dashboard?type=ticket&produit=none&q=connexion` | Dashboard filtré |
 
-`vercel.json` règle tout : commande `npm run build`, dossier `dist`, adresses sans `.html`. Aucun framework à choisir à l'import.
+## Hébergement
+
+Vercel, preset Vite. `vercel.json` renvoie toutes les adresses vers `index.html` pour que les liens directs fonctionnent.
+
+Avant la mise en ligne : décider de la protection d'accès (question Q2 de la spec). Le site et les JSON opensheet sont publics tant que rien n'est fait.
+
+## Mesure
+
+`src/analytics.ts` envoie `day_open`, `open_jira` et `open_github` dans `window.dataLayer` si GTM ou GA4 est installé. Sinon, rien ne part.

@@ -1,0 +1,112 @@
+[
+  {
+    "repo": "monsenior-mon-espace",
+    "produit": "Mon Espace",
+    "numero": "38",
+    "titre": "Mise en production de Mon Espace : dossier AF, accès aux ressources et attribution des leads AF/BNF (PULSE-232, PULSE-233, PULSE-235)",
+    "url": "https://github.com/groupe-monsenior/monsenior-mon-espace/pull/38",
+    "date_merge": "2026-12-10 23:24",
+    "description": "- **PULSE-232 · Dossier AF** : le dossier d’inscription devient la première étape du programme « Devenir Accueillant Familial ». Les textes des trois états (vierge, en cours, complet) sont revus.\n- **PULSE-233 · Accueil AF** : une fois le dossier complet, la carte de rappel invite à consulter les ressources.\n- **PULSE-235 · Mode focus** : le bouton « Retour au dossier » permet de quitter le mode focus.\n- **Attribution des leads AF/BNF** : les deux formulaires lisent le cookie `ms_attribution` à l’envoi.",
+    "tickets": "PULSE-232, PULSE-233, PULSE-235",
+    "nb_commits": "5"
+  },
+  {
+    "repo": "monsenior-pulse",
+    "produit": "Pulse",
+    "numero": "38",
+    "titre": "Mise en production de Pulse : aperçu des contrats en tiroir et suppression du représentant par défaut",
+    "url": "https://github.com/groupe-monsenior/monsenior-pulse/pull/38",
+    "date_merge": "2026-12-10 23:22",
+    "description": "- **Aperçu des contrats** : les boutons de visualisation ouvrent un tiroir latéral à la place du dépliant.\n- **Représentant légal** : le champ `representant_legal` n’est plus pré-rempli par défaut.",
+    "tickets": "",
+    "nb_commits": "3"
+  },
+  {
+    "repo": "monsenior-pulse",
+    "produit": "Pulse",
+    "numero": "37",
+    "titre": "Mise en production de Pulse : champs API de la fiche et de la file d’appel AF, webhook DocuSign",
+    "url": "https://github.com/groupe-monsenior/monsenior-pulse/pull/37",
+    "date_merge": "2026-12-10 16:32",
+    "description": "- **Champs API** : ajout de `nb_enfants` et `statut_dossier` dans la fiche.",
+    "tickets": "",
+    "nb_commits": "4"
+  },
+  {
+    "repo": "monsenior-mon-espace",
+    "produit": "Mon Espace",
+    "numero": "36",
+    "titre": "Mon Espace : prochaines étapes dans les ressources, confirmation AF et inscription depuis la connexion",
+    "url": "https://github.com/groupe-monsenior/monsenior-mon-espace/pull/36",
+    "date_merge": "2026-12-10 13:06",
+    "description": "- [PULSE-230 : Prochaines étapes dans les ressources](https://monsenior.atlassian.net/browse/PULSE-230)\n- [PULSE-225 : Page de confirmation du formulaire AF](https://monsenior.atlassian.net/browse/PULSE-225)\n- [PULSE-228 : Inscription depuis la page de connexion](https://monsenior.atlassian.net/browse/PULSE-228)",
+    "tickets": "PULSE-230, PULSE-225",
+    "nb_commits": "6"
+  },
+  {
+    "repo": "hub",
+    "produit": "Hub",
+    "numero": "83",
+    "titre": "refactor(accueillants): clean up redundant aliases in adm transformers (step 1)",
+    "url": "https://github.com/groupe-monsenior/hub/pull/83",
+    "date_merge": "2026-12-10 12:25",
+    "description": "Removes aliases that are no longer used by the admin transformers.",
+    "tickets": "",
+    "nb_commits": "2"
+  },
+  {
+    "repo": "hub",
+    "produit": "Hub",
+    "numero": "108",
+    "titre": "fix(accueillants): ne plus compter connaissance_metier pour la détection de dossier",
+    "url": "https://github.com/groupe-monsenior/hub/pull/108",
+    "date_merge": "2026-12-10 11:32",
+    "description": "",
+    "tickets": "",
+    "nb_commits": "1"
+  },
+  {
+    "repo": "monsenior-mon-espace",
+    "produit": "Mon Espace",
+    "numero": "35",
+    "titre": "PULSE-223 : Nouvelle page de connexion",
+    "url": "https://github.com/groupe-monsenior/monsenior-mon-espace/pull/35",
+    "date_merge": "2026-12-10 09:40",
+    "description": "La page de connexion est simplifiée pour guider les utilisateurs.",
+    "tickets": "PULSE-223, PULSE-999",
+    "nb_commits": "2"
+  },
+  {
+    "repo": "monsenior-mon-espace",
+    "produit": "Mon Espace",
+    "numero": "34",
+    "titre": "Mon Espace : édition du profil (PULSE-220)",
+    "url": "https://github.com/groupe-monsenior/monsenior-mon-espace/pull/34",
+    "date_merge": "2026-12-09 17:10",
+    "description": "- [PULSE-220](https://monsenior.atlassian.net/browse/PULSE-220) : édition du profil.\n- **Connexion automatique** : après l’inscription, la personne est connectée directement.",
+    "tickets": "PULSE-220",
+    "nb_commits": "3"
+  },
+  {
+    "repo": "hub",
+    "produit": "Hub",
+    "numero": "105",
+    "titre": "chore(deps): bump fastapi",
+    "url": "https://github.com/groupe-monsenior/hub/pull/105",
+    "date_merge": "2026-12-08 10:02",
+    "description": "",
+    "tickets": "",
+    "nb_commits": "1"
+  },
+  {
+    "repo": "monsenior-pulse",
+    "produit": "Pulse",
+    "numero": "36",
+    "titre": "Pulse : contrat de prestation",
+    "url": "https://github.com/groupe-monsenior/monsenior-pulse/pull/36",
+    "date_merge": "2026-12-01 15:00",
+    "description": "- **Contrat de prestation** : le contrat se génère depuis la fiche.",
+    "tickets": "",
+    "nb_commits": "2"
+  }
+]

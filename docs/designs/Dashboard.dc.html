@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quoi de neuf — dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:Montserrat,Inter,system-ui,sans-serif}
+body{margin:0;background:hsl(43 18% 96%);-webkit-font-smoothing:antialiased}
+a{color:hsl(217 64% 47%)}a:hover{color:hsl(217 64% 35%)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid hsl(217 64% 47%);outline-offset:2px;border-radius:6px}
+.chip{transition:transform 150ms ease-out}.chip:active{transform:scale(0.96)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border-radius:12px;background:hsl(0 0% 100%);box-shadow:0 1px 3px hsl(208 38% 13% / 0.08)}
+.t th,.t td{border-bottom:1px solid hsl(225 16% 91%)}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody tr:hover td,.t tbody tr:hover th{background:hsl(43 18% 96% / 0.6)}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: hsl(208 38% 13%); background: hsl(43 18% 96%); min-height: 100%">
+
+<header style="background: hsl(0 0% 100%); border-bottom: 1px solid hsl(225 16% 86%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px 0">
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: hsl(225 47% 23%)">MonSenior</span>
+<span style="width: 1px; height: 24px; background: hsl(225 16% 86%)"></span>
+<span style="font-size: 14px; font-weight: 600; color: hsl(208 16% 42%)">Quoi de neuf</span>
+</div>
+<nav aria-label="Vues" style="display: flex; gap: 24px; font-size: 14px; font-weight: 600; align-self: stretch">
+<a href="Main.dc.html" style="display: flex; align-items: center; color: hsl(208 16% 42%); text-decoration: none; border-bottom: 2px solid transparent">Journées</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; color: hsl(225 47% 23%); text-decoration: none; border-bottom: 2px solid hsl(225 47% 23%)">Dashboard</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-direction: column; gap: 32px">
+
+<h1 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">Dashboard</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: hsl(0 0% 100%); border-radius: 12px; box-shadow: 0 1px 3px hsl(208 38% 13% / 0.08); padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: hsl(208 16% 42%)">PR mergées</span>
+<span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">97</span>
+<span style="font-size: 12px; font-weight: 500; color: hsl(208 16% 42%); font-variant-numeric: tabular-nums">Hub 47 · Mon Espace 31 · Pulse 19</span>
+</div>
+<div style="background: hsl(0 0% 100%); border-radius: 12px; box-shadow: 0 1px 3px hsl(208 38% 13% / 0.08); padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: hsl(208 16% 42%)">Tickets</span>
+<span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">84</span>
+<span style="font-size: 12px; font-weight: 500; color: hsl(208 16% 42%); font-variant-numeric: tabular-nums">78 stories · 6 bugs</span>
+</div>
+<div style="background: hsl(0 0% 100%); border-radius: 12px; box-shadow: 0 1px 3px hsl(208 38% 13% / 0.08); padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: hsl(208 16% 42%)">Tickets en Production</span>
+<span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">43</span>
+</div>
+<div style="background: hsl(0 0% 100%); border-radius: 12px; box-shadow: 0 1px 3px hsl(208 38% 13% / 0.08); padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: hsl(208 16% 42%)">Tickets Terminé</span>
+<span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">41</span>
+</div>
+</div>
+
+<section aria-labelledby="liste" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h2 id="liste" style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">PR et tickets</h2>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: hsl(208 16% 42%)">Rechercher
+<input type="search" placeholder="Référence ou titre" style="width: 280px; max-width: 100%; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; border: 1px solid hsl(222 14% 52%); font: 500 14px Inter, sans-serif; color: hsl(208 38% 13%); background: hsl(0 0% 100%)">
+</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px">
+<div role="group" aria-label="Type" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: hsl(208 16% 42%)">Type</span>
+<sc-for list="{{ typeFilters }}" as="f" hint-placeholder-count="3">
+<sc-if value="{{ f.on }}" hint-placeholder-val="{{ false }}"><button class="chip" type="button" aria-pressed="true" onClick="{{ f.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid hsl(225 47% 23%); background: hsl(225 47% 23%); color: hsl(0 0% 100%); font: 600 13px Inter, sans-serif; cursor: pointer">{{ f.label }}</button></sc-if>
+<sc-if value="{{ f.off }}" hint-placeholder-val="{{ true }}"><button class="chip" type="button" aria-pressed="false" onClick="{{ f.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid hsl(222 14% 52%); background: hsl(0 0% 100%); color: hsl(208 38% 13%); font: 600 13px Inter, sans-serif; cursor: pointer">{{ f.label }}</button></sc-if>
+</sc-for>
+</div>
+<div role="group" aria-label="Produit" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: hsl(208 16% 42%)">Produit</span>
+<sc-for list="{{ productFilters }}" as="f" hint-placeholder-count="5">
+<sc-if value="{{ f.on }}" hint-placeholder-val="{{ false }}"><button class="chip" type="button" aria-pressed="true" onClick="{{ f.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid hsl(225 47% 23%); background: hsl(225 47% 23%); color: hsl(0 0% 100%); font: 600 13px Inter, sans-serif; cursor: pointer">{{ f.label }}</button></sc-if>
+<sc-if value="{{ f.off }}" hint-placeholder-val="{{ true }}"><button class="chip" type="button" aria-pressed="false" onClick="{{ f.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid hsl(222 14% 52%); background: hsl(0 0% 100%); color: hsl(208 38% 13%); font: 600 13px Inter, sans-serif; cursor: pointer">{{ f.label }}</button></sc-if>
+</sc-for>
+</div>
+</div>
+
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 960px; font-size: 14px">
+<thead>
+<tr>
+<th scope="col" style="width: 8%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Type</th>
+<th scope="col" style="width: 15%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Référence</th>
+<th scope="col" style="width: 37%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Titre</th>
+<th scope="col" style="width: 11%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Produit</th>
+<th scope="col" style="width: 11%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Statut</th>
+<th scope="col" style="width: 8%; text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Liens</th>
+<th scope="col" style="width: 10%; text-align: right; padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(208 16% 42%)">Date</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+<tr>
+<td style="padding: 4px 16px">
+<sc-if value="{{ r.isPR }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: hsl(225 47% 23%); color: hsl(0 0% 100%)">PR</span></sc-if>
+<sc-if value="{{ r.isTicket }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: hsl(220 71% 95%); color: hsl(217 64% 35%)">Ticket</span></sc-if>
+</td>
+<th scope="row" style="text-align: left; padding: 4px 16px; font-weight: 700; font-variant-numeric: tabular-nums"><a href="{{ r.href }}" style="display: inline-flex; align-items: center; min-height: 44px">{{ r.ref }}</a></th>
+<td style="padding: 12px 16px; line-height: 1.45">{{ r.title }}</td>
+<td style="padding: 12px 16px">{{ r.product }}</td>
+<td style="padding: 12px 16px">
+<sc-if value="{{ r.isProd }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: hsl(160 38% 93%); color: hsl(168 74% 21%)">Production</span></sc-if>
+<sc-if value="{{ r.isDone }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: hsl(43 18% 93%); color: hsl(208 16% 32%)">Terminé</span></sc-if>
+<sc-if value="{{ r.isPR }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: hsl(220 71% 95%); color: hsl(217 64% 35%)">Mergée</span></sc-if>
+</td>
+<td style="padding: 12px 16px; font-size: 13px; color: hsl(208 16% 42%); font-variant-numeric: tabular-nums">{{ r.links }}</td>
+<td style="padding: 12px 16px; text-align: right; font-variant-numeric: tabular-nums; color: hsl(208 16% 42%)">{{ r.date }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: hsl(208 16% 42%); font-variant-numeric: tabular-nums">{{ shown }} lignes affichées sur 181</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { type: 'all', product: 'all' }; }
+  renderVals() {
+    const pr = (repo, num, title, product, links, date) => ({ kind: 'pr', isPR: true, isTicket: false, isProd: false, isDone: false, ref: product + ' #' + num, href: 'PR.dc.html', title, product, productId: product, links: links || '—', date });
+    const tk = (key, title, status, product, links, date) => ({ kind: 'ticket', isPR: false, isTicket: true, isProd: status === 'Production', isDone: status === 'Terminé', ref: key, href: 'Ticket.dc.html', title, product: product || '—', productId: product || 'none', links: links || '—', date });
+    const all = [
+      tk('PULSE-238', 'Mon Espace : Lire le cookie ms_attribution et envoyer dans le payload de Pulse', 'Production', 'Mon Espace', '', '11/12 11:34'),
+      tk('PULSE-237', 'Plytics : Les cookies UTM ne sont pas transportés sur Mon Espace', 'Production', 'Mon Espace', '', '11/12 11:34'),
+      tk('PULSE-235', 'Dossier : Faciliter la sortie du mode Focus', 'Production', 'Mon Espace', '#38', '11/12 10:28'),
+      tk('PULSE-233', 'Accueil : Proposer de consulter les ressources lorsque le dossier est complet', 'Production', 'Mon Espace', '#38', '11/12 10:28'),
+      tk('PULSE-232', 'Dossier : Enrichir la page avec du contenu qui mentionne le programme', 'Production', 'Mon Espace', '#38', '11/12 10:28'),
+      pr('monsenior-mon-espace', '38', 'Mise en production de Mon Espace : dossier AF, accès aux ressources et attribution des leads AF/BNF (PULSE-232, PULSE-233, PULSE-235)', 'Mon Espace', '3 tickets', '10/12 23:24'),
+      pr('monsenior-pulse', '38', 'Mise en production de Pulse : aperçu des contrats en tiroir et suppression du représentant par défaut', 'Pulse', '', '10/12 23:22'),
+      pr('monsenior-pulse', '37', 'Mise en production de Pulse : champs API de la fiche et de la file d’appel AF, webhook DocuSign', 'Pulse', '', '10/12 16:32'),
+      tk('PULSE-230', 'Ressources : Mieux visualiser les prochaines actions sur les pages ressources', 'Production', 'Mon Espace', '#36', '10/12 13:07'),
+      pr('monsenior-mon-espace', '36', 'Mon Espace : prochaines étapes dans les ressources, confirmation AF et inscription depuis la connexion', 'Mon Espace', '3 tickets', '10/12 13:06'),
+      tk('PULSE-228', "Connexion : Rediriger vers /bienvenue dans le message d'erreur si l'email/telephone n'existe pas", 'Production', 'Mon Espace', '#36', '10/12 13:04'),
+      tk('PULSE-225', 'Formulaire AF : Meilleure description de la page finale pour accéder à Mon Espace', 'Production', 'Mon Espace', '#36', '10/12 13:04'),
+      tk('PULSE-224', 'Connexion : Détails sur le processus de réception du OTP', 'Production', 'Mon Espace', '', '10/12 12:53'),
+      tk('PULSE-96', 'Intégrer les nouvelles informations aux interfaces Pulse', 'Production', '', '', '10/12 12:51'),
+      tk('PULSE-204', "Changer le filtrage \"avec dossier\" pour la file d'appel", 'Production', '', '', '10/12 12:50'),
+      pr('hub', '83', 'refactor(accueillants): clean up redundant aliases in adm transformers (step 1)', 'Hub', '', '10/12 12:25'),
+      pr('hub', '108', 'fix(accueillants): ne plus compter connaissance_metier pour la détection de dossier', 'Hub', '', '10/12 11:32'),
+      tk('PULSE-220', "Mon Espace – Profil : remplir un champ vide d'un toucher", 'Production', 'Mon Espace', '#34', '10/12 11:26'),
+      tk('PULSE-223', 'Connexion : Simplification de la page pour guider les utilisateurs', 'Production', 'Mon Espace', '#35', '10/12 11:25'),
+      pr('monsenior-mon-espace', '35', 'PULSE-223 : Nouvelle page de connexion', 'Mon Espace', '1 ticket', '10/12 09:40')
+    ];
+    const s = this.state;
+    const rows = all.filter(r => (s.type === 'all' || r.kind === s.type) && (s.product === 'all' || r.productId === s.product));
+    const mk = (key, list) => list.map(([id, label]) => ({ label, on: s[key] === id, off: s[key] !== id, pick: () => this.setState({ [key]: id }) }));
+    return {
+      rows,
+      shown: rows.length,
+      typeFilters: mk('type', [['all', 'Tout'], ['pr', 'PR'], ['ticket', 'Tickets']]),
+      productFilters: mk('product', [['all', 'Tous'], ['Mon Espace', 'Mon Espace'], ['Pulse', 'Pulse'], ['Hub', 'Hub'], ['none', 'Non renseigné']])
+    };
+  }
+}
+</script>
+</body>
+</html>
