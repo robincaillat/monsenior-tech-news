@@ -2,7 +2,11 @@ import { SOURCES } from './config'
 import { buildModel, type Model } from './model'
 import type { RawPR, RawTicket } from './types'
 
+/** Au-delà de cet âge, les données sont rechargées au retour sur l'onglet. */
+export const MAX_AGE_MS = 5 * 60 * 1000
+
 let cache: Promise<Model> | null = null
+let loadedAt = 0
 
 async function fetchJson<T>(url: string): Promise<T[]> {
   const res = await fetch(url, { cache: 'no-store' })
@@ -12,15 +16,27 @@ async function fetchJson<T>(url: string): Promise<T[]> {
   return data as T[]
 }
 
-/** Charge les deux JSON en parallèle, une fois par session. */
-export function loadModel(): Promise<Model> {
-  if (!cache) {
-    cache = Promise.all([fetchJson<RawPR>(SOURCES.prs), fetchJson<RawTicket>(SOURCES.tickets)])
-      .then(([prs, tickets]) => buildModel(prs, tickets))
-      .catch((err) => {
-        cache = null
-        throw err
-      })
+/**
+ * Charge les deux JSON en parallèle et garde le résultat en mémoire.
+ * `force` ignore le cache (rechargement en arrière-plan).
+ */
+export function loadModel(force = false): Promise<Model> {
+  if (!cache || force) {
+    const p = Promise.all([fetchJson<RawPR>(SOURCES.prs), fetchJson<RawTicket>(SOURCES.tickets)]).then(([prs, tickets]) => {
+      loadedAt = Date.now()
+      return buildModel(prs, tickets)
+    })
+    const previous = cache
+    cache = p.catch((err) => {
+      // En cas d'échec, on garde les données précédentes pour la suite.
+      cache = previous
+      throw err
+    })
   }
   return cache
+}
+
+/** Vrai si les données en mémoire ont plus de `MAX_AGE_MS`. */
+export function isStale(now = Date.now()): boolean {
+  return loadedAt > 0 && now - loadedAt > MAX_AGE_MS
 }
