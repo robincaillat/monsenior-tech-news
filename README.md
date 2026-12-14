@@ -34,7 +34,7 @@ npm run build      # vérifie les types puis génère dist/
 | `/prs/monsenior-pulse/38` | PR |
 | `/tickets/PULSE-232` | Ticket |
 | `/dashboard?type=ticket&produit=none&q=connexion` | Dashboard filtré |
-| `/annonce` | Bouton qui déclenche l'annonce produit tech (code requis, page non listée dans la navigation) |
+| `/admin` | Connexion admin par code (page non listée dans la navigation) |
 
 ## Hébergement
 
@@ -44,7 +44,10 @@ Avant la mise en ligne : décider de la protection d'accès (question Q2 de la s
 
 ## Annonce produit tech
 
-La page `/annonce` envoie le code saisi à la fonction Vercel `api/annonce.ts`. Si le code est bon, la fonction POST sur `https://www.monsenior.fr/webhook/annonce-produit-tech` avec `{ "source": "les-nouveautes-tech", "declenche_le": "<ISO>" }`. Le code et l'adresse du webhook ne passent jamais par le navigateur.
+1. Sur `/admin`, saisir le code. La fonction Vercel `api/annonce.ts` le vérifie et le navigateur le garde (localStorage).
+2. Une fois connecté, le bouton « Envoyer l'annonce » apparaît dans la barre du haut. Après confirmation, la fonction revérifie le code puis POST sur `https://n8n.monsenior.fr/webhook/annonce-produit-tech` avec `{ "source": "les-nouveautes-tech", "declenche_le": "<ISO>" }`.
+
+L'adresse du webhook ne passe jamais par le navigateur. Si le code change sur Vercel, la session tombe au clic suivant.
 
 Variables d'environnement Vercel :
 

@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { AdminPage } from './admin/AdminPage'
 import { Layout } from './components/Layout'
 import { NotFound } from './components/states'
-import { AnnoncePage } from './pages/AnnoncePage'
 import { Dashboard } from './pages/Dashboard'
 import { DayPage } from './pages/DayPage'
 import { Home } from './pages/Home'
@@ -31,7 +31,7 @@ export function App() {
           <Route path="prs/:repo/:numero" element={<PRPage />} />
           <Route path="tickets/:cle" element={<TicketPage />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="annonce" element={<AnnoncePage />} />
+          <Route path="admin" element={<AdminPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

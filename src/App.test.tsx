@@ -37,30 +37,45 @@ describe('navigation dans le site', () => {
   })
 })
 
-describe('page annonce', () => {
-  it('envoie le code à /api/annonce et affiche le résultat', async () => {
+describe('admin et annonce', () => {
+  it('se connecte sur /admin puis envoie l’annonce depuis la barre du haut', async () => {
+    localStorage.clear()
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ erreur: 'Code incorrect' }), { status: 401 }))
     vi.stubGlobal('fetch', fetchMock)
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
     render(
-      <MemoryRouter initialEntries={['/annonce']}>
+      <MemoryRouter initialEntries={['/admin']}>
         <DataProvider load={() => Promise.resolve(fixtureModel())}>
           <App />
         </DataProvider>
       </MemoryRouter>,
     )
+    expect(screen.queryByRole('button', { name: 'Envoyer l’annonce' })).not.toBeInTheDocument()
+
     fireEvent.change(screen.getByLabelText('Code'), { target: { value: 'faux' } })
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Envoyer l’annonce' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }))
     })
-    expect(fetchMock).toHaveBeenCalledWith('/api/annonce', expect.objectContaining({ method: 'POST', body: JSON.stringify({ code: 'faux' }) }))
+    expect(fetchMock).toHaveBeenLastCalledWith('/api/annonce', expect.objectContaining({ body: JSON.stringify({ code: 'faux', action: 'login' }) }))
     expect(screen.getByRole('status')).toHaveTextContent('Code incorrect')
+    expect(screen.queryByRole('button', { name: 'Envoyer l’annonce' })).not.toBeInTheDocument()
 
-    fetchMock.mockImplementationOnce(async () => new Response('{"ok":true}', { status: 200 }))
+    fetchMock.mockImplementation(async () => new Response('{"ok":true}', { status: 200 }))
     fireEvent.change(screen.getByLabelText('Code'), { target: { value: 'bon' } })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }))
+    })
+    expect(screen.getByText('Tu es connecté.')).toBeInTheDocument()
+
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Envoyer l’annonce' }))
     })
-    expect(screen.getByRole('status')).toHaveTextContent('Annonce envoyée.')
+    expect(fetchMock).toHaveBeenLastCalledWith('/api/annonce', expect.objectContaining({ body: JSON.stringify({ code: 'bon', action: 'annonce' }) }))
+    expect(screen.getByRole('button', { name: 'Annonce envoyée' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Se déconnecter' }))
+    expect(screen.queryByRole('button', { name: /annonce/i })).not.toBeInTheDocument()
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
   })
 })

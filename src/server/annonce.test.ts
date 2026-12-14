@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
-import { handleAnnonce, sameCode } from './annonce'
+import { handleAnnonce, sameCode } from '../../api/annonce'
 
 const post = (body: unknown) =>
   new Request('https://site.test/api/annonce', { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) })
@@ -26,6 +26,13 @@ describe('handleAnnonce', () => {
       const res = await handleAnnonce(post(body), { ...base, fetch: f })
       expect(res.status).toBe(401)
     }
+    expect(f).not.toHaveBeenCalled()
+  })
+
+  it('login vérifie le code sans appeler le webhook', async () => {
+    const f = okFetch()
+    expect((await handleAnnonce(post({ code: 'secret-123', action: 'login' }), { ...base, fetch: f })).status).toBe(200)
+    expect((await handleAnnonce(post({ code: 'faux', action: 'login' }), { ...base, fetch: f })).status).toBe(401)
     expect(f).not.toHaveBeenCalled()
   })
 

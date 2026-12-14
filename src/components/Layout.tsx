@@ -1,3 +1,4 @@
+import { AnnonceButton } from '../admin/AnnonceButton'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const tab = (active: boolean) =>
@@ -17,6 +18,7 @@ export function Layout() {
             <span aria-hidden="true" className="h-6 w-px bg-line" />
             <span className="text-sm font-semibold text-muted">Les nouveautés tech</span>
           </a>
+          <AnnonceButton className="ml-auto sm:order-last sm:ml-0" />
           <nav aria-label="Vues" className="flex h-11 gap-6 self-end text-sm font-semibold sm:h-auto sm:self-stretch">
             <NavLink to="/" className={() => tab(!onDashboard)} aria-current={!onDashboard ? 'page' : undefined}>
               Journées
