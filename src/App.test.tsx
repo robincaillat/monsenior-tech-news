@@ -36,3 +36,31 @@ describe('navigation dans le site', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument()
   })
 })
+
+describe('page annonce', () => {
+  it('envoie le code à /api/annonce et affiche le résultat', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ erreur: 'Code incorrect' }), { status: 401 }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(
+      <MemoryRouter initialEntries={['/annonce']}>
+        <DataProvider load={() => Promise.resolve(fixtureModel())}>
+          <App />
+        </DataProvider>
+      </MemoryRouter>,
+    )
+    fireEvent.change(screen.getByLabelText('Code'), { target: { value: 'faux' } })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Envoyer l’annonce' }))
+    })
+    expect(fetchMock).toHaveBeenCalledWith('/api/annonce', expect.objectContaining({ method: 'POST', body: JSON.stringify({ code: 'faux' }) }))
+    expect(screen.getByRole('status')).toHaveTextContent('Code incorrect')
+
+    fetchMock.mockImplementationOnce(async () => new Response('{"ok":true}', { status: 200 }))
+    fireEvent.change(screen.getByLabelText('Code'), { target: { value: 'bon' } })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Envoyer l’annonce' }))
+    })
+    expect(screen.getByRole('status')).toHaveTextContent('Annonce envoyée.')
+    vi.unstubAllGlobals()
+  })
+})

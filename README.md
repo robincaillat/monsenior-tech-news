@@ -34,12 +34,24 @@ npm run build      # vérifie les types puis génère dist/
 | `/prs/monsenior-pulse/38` | PR |
 | `/tickets/PULSE-232` | Ticket |
 | `/dashboard?type=ticket&produit=none&q=connexion` | Dashboard filtré |
+| `/annonce` | Bouton qui déclenche l'annonce produit tech (code requis, page non listée dans la navigation) |
 
 ## Hébergement
 
 Vercel, preset Vite. `vercel.json` renvoie toutes les adresses vers `index.html` pour que les liens directs fonctionnent.
 
 Avant la mise en ligne : décider de la protection d'accès (question Q2 de la spec). Le site et les JSON opensheet sont publics tant que rien n'est fait.
+
+## Annonce produit tech
+
+La page `/annonce` envoie le code saisi à la fonction Vercel `api/annonce.ts`. Si le code est bon, la fonction POST sur `https://www.monsenior.fr/webhook/annonce-produit-tech` avec `{ "source": "les-nouveautes-tech", "declenche_le": "<ISO>" }`. Le code et l'adresse du webhook ne passent jamais par le navigateur.
+
+Variables d'environnement Vercel :
+
+| Variable | Rôle |
+| --- | --- |
+| `ANNONCE_CODE` | Le code. Sans elle, la fonction refuse tout. |
+| `ANNONCE_WEBHOOK_URL` | Facultative, remplace l'adresse du webhook. |
 
 ## Mesure
 
