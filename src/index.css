@@ -75,10 +75,15 @@
 }
 
 @layer components {
-  /* 90 % de l'écran moins la barre du haut et la marge haute de la page (40px). */
-  .hero {
-    min-height: calc(90vh - var(--header-h) - 41px);
-    min-height: calc(90svh - var(--header-h) - 41px);
+  /* La vitrine prend la hauteur de son contenu, plafonnée à 90 % de l'écran
+     moins la barre du haut et la marge haute de la page (40px).
+     Sur mobile, pas de plafond : les colonnes s'empilent et le contenu serait coupé. */
+  @media (min-width: 640px) {
+    .hero {
+      max-height: calc(90vh - var(--header-h) - 41px);
+      max-height: calc(90svh - var(--header-h) - 41px);
+      overflow: hidden;
+    }
   }
   .card-link {
     transition: box-shadow 150ms ease-out;

@@ -39,7 +39,7 @@ function Banner({ day }: { day: Day }) {
   return (
     <Link
       to={dayPath(day.date)}
-      className="card-link flex flex-1 flex-wrap items-stretch gap-x-12 gap-y-6 rounded-2xl bg-navy p-6 text-white no-underline hover:text-white sm:p-10"
+      className="hero card-link flex flex-1 flex-wrap items-stretch gap-x-12 gap-y-6 rounded-2xl bg-navy p-6 text-white no-underline hover:text-white sm:p-10"
     >
       <div className="flex flex-[1_1_280px] flex-col justify-between gap-6">
         <div className="flex flex-col gap-2">
@@ -135,8 +135,8 @@ export function Home() {
         const rest = days.filter((d) => d !== latest)
         return (
           <Main className="gap-6 pt-10">
-            {/* La vitrine occupe 90 % de l'écran : les 10 % restants laissent voir la suite. */}
-            <div className="hero flex flex-col gap-8">
+            {/* La vitrine suit son contenu, sans dépasser 90 % de l'écran. */}
+            <div className="flex flex-col gap-8">
               {/* Titre gardé pour les lecteurs d'écran : il est affiché dans la barre du haut. */}
               <h1 className="sr-only">Les nouveautés tech</h1>
               {latest && <Banner day={latest} />}
