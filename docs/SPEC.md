@@ -111,7 +111,7 @@ Partout ailleurs, on affiche le titre brut.
 | Statut | Condition | Rendu dans la grille |
 | --- | --- | --- |
 | `full` | Au moins 1 PR non Hub ce jour-là | Carte blanche avec ses titres |
-| `tech` | Seulement des PR Hub | Carte discrète « Changements techniques uniquement » |
+| `tech` | Seulement des PR Hub | Carte discrète : les tickets passés en production ce jour-là, sinon « Changements techniques uniquement » |
 | `empty` | Aucune PR | **Absente de la grille** |
 
 ---
@@ -148,7 +148,9 @@ Barre du haut, sur tous les écrans : « MonSenior | Quoi de neuf » à gauche, 
   - `grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))`.
   - Carte `full` : jour de la semaine, date courte (`9 déc.`), pastilles produit (Mon Espace framboise, Pulse indigo), jusqu'à 4 topics et le lien « Lire la journée ».
   - Les topics d'une carte sont ceux des PR non Hub du jour, dans l'ordre des PR. Si une PR n'a aucun item non technique, prendre son titre d'affichage (4.6).
-  - Carte `tech` : fond blanc à 55 %, contour 1 px, texte « Changements techniques uniquement », lien « Voir le détail ».
+  - Carte `tech` : fond blanc à 55 %, contour 1 px, lien « Voir le détail ».
+    - S'il y a des tickets passés en production ce jour-là : le libellé « Tickets passés en production » puis jusqu'à 4 titres de tickets, et « et N autres » au-delà.
+    - Sinon : texte « Changements techniques uniquement ».
 - **Critères d'acceptation**
   - [ ] Given des données dont la dernière PR non Hub date du 10/12, when j'ouvre `/`, then la bannière affiche le 10/12 et la grille commence au jour `full` ou `tech` précédent.
   - [ ] Un jour sans aucune PR n'apparaît nulle part.

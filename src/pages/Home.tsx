@@ -82,7 +82,21 @@ function DayCard({ day }: { day: Day }) {
         className="card-link flex min-h-[220px] flex-1 flex-col gap-3.5 rounded-xl bg-white/55 p-5 text-ink no-underline shadow-ring hover:text-ink"
       >
         {cardHead(day)}
-        <p className="m-0 flex-grow text-sm leading-normal text-muted">Changements techniques uniquement</p>
+        {day.tickets.length > 0 ? (
+          <div className="flex flex-grow flex-col gap-2">
+            <span className="text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">Tickets passés en production</span>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {day.tickets.slice(0, 4).map((t) => (
+                <li key={t.cle} className="text-[15px] leading-[1.4] font-semibold">
+                  {t.titre}
+                </li>
+              ))}
+            </ul>
+            {day.tickets.length > 4 && <span className="text-[13px] text-muted">et {day.tickets.length - 4} autres</span>}
+          </div>
+        ) : (
+          <p className="m-0 flex-grow text-sm leading-normal text-muted">Changements techniques uniquement</p>
+        )}
         <span className="text-[13px] font-semibold text-link">Voir le détail</span>
       </Link>
     )
