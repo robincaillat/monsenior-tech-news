@@ -3,8 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { fullDateTime } from '../data/dates'
 import type { Model } from '../data/model'
 import type { Ticket } from '../data/types'
-import { track } from '../analytics'
-import { Breadcrumb, ExternalButton, InlineMd, NeutralBadge, ProductBadge, Sep, StatusBadge, plural } from '../components/ui'
+import { Breadcrumb, InlineMd, NeutralBadge, ProductBadge, Sep, StatusBadge, plural } from '../components/ui'
 import { Main, NotFound, WithModel } from '../components/states'
 import { prPath, ticketPath } from '../paths'
 import { DetailSkeleton } from './PRPage'
@@ -69,9 +68,6 @@ function TicketView({ ticket, model }: { ticket: Ticket; model: Model }) {
           </div>
           <h1 className="m-0 text-[28px] leading-[1.15] font-extrabold sm:text-4xl">{ticket.titre || '—'}</h1>
         </div>
-        <ExternalButton href={ticket.url} onClick={() => track('open_jira', { ticket: ticket.cle })}>
-          Ouvrir dans Jira
-        </ExternalButton>
       </section>
 
       <dl className="m-0 grid grid-cols-1 gap-px sm:grid-cols-2 overflow-hidden rounded-xl bg-line-soft shadow-card">

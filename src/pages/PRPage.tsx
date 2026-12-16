@@ -2,8 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { isValidDay, longDate, numericDate } from '../data/dates'
 import type { Model } from '../data/model'
 import type { PR } from '../data/types'
-import { track } from '../analytics'
-import { Breadcrumb, ExternalButton, Md, NeutralBadge, ProductBadge, Sep, plural, statusText } from '../components/ui'
+import { Breadcrumb, Md, NeutralBadge, ProductBadge, Sep, plural, statusText } from '../components/ui'
 import { Main, NotFound, Skeleton, WithModel } from '../components/states'
 import { dayPath, ticketPath } from '../paths'
 
@@ -59,9 +58,6 @@ function PRView({ pr, model }: { pr: PR; model: Model }) {
           <h1 className="m-0 text-2xl leading-[1.2] font-extrabold break-words sm:text-[32px]">{pr.titre || '—'}</h1>
           {meta.length > 0 && <p className="tabular m-0 text-[15px] text-muted">{meta.join(' · ')}</p>}
         </div>
-        <ExternalButton href={pr.url} onClick={() => track('open_github', { pr: pr.id })}>
-          Ouvrir dans GitHub
-        </ExternalButton>
       </section>
 
       <div className="flex flex-wrap items-start gap-6">

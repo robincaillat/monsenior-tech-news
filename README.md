@@ -58,4 +58,4 @@ Variables d'environnement Vercel :
 
 ## Mesure
 
-`src/analytics.ts` envoie `day_open`, `open_jira` et `open_github` dans `window.dataLayer` si GTM ou GA4 est installé. Sinon, rien ne part.
+`src/analytics.ts` envoie `day_open` dans `window.dataLayer` si GTM ou GA4 est installé. Sinon, rien ne part.

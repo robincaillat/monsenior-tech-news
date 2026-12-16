@@ -174,7 +174,7 @@ Barre du haut, sur tous les écrans : « MonSenior | Quoi de neuf » à gauche, 
 ### 6.3 PR `/prs/:repo/:numero` — P0
 
 - Fil d'Ariane : Journées / {date longue} / PR {produit} #{numero}.
-- En tête : `PR #38`, un badge produit et un badge repo, le h1 avec le **titre brut**, la ligne « Mergée le 10/12/2026 à 23:24 · 5 commits », et le bouton navy **« Ouvrir dans GitHub »** (icône lien externe) vers `pr.url`.
+- En tête : `PR #38`, un badge produit et un badge repo, le h1 avec le **titre brut**, la ligne « Mergée le 10/12/2026 à 23:24 · 5 commits ». Pas de bouton vers GitHub.
 - Bloc « Description » : le Markdown rendu en entier (puces, gras, code inline, liens). Aucun HTML brut : utiliser un renderer sûr.
 - Encart « Tickets liés · N » : la clé, le statut coloré et le titre ; chaque ligne mène à `/tickets/:cle`.
 - [ ] Une PR inconnue affiche la page 404.
@@ -182,7 +182,7 @@ Barre du haut, sur tous les écrans : « MonSenior | Quoi de neuf » à gauche, 
 ### 6.4 Ticket `/tickets/:cle` — P0
 
 - Fil d'Ariane : Dashboard / {cle}.
-- En tête : la clé, les badges type, statut et produit, le h1 avec le titre, et le bouton navy **« Ouvrir dans Jira »** vers `ticket.url`.
+- En tête : la clé, les badges type, statut et produit, le h1 avec le titre. Pas de bouton vers Jira.
 - Grille de métadonnées : Date de production, Pôle, Epic (`PULSE-205 · titre`, sur toute la largeur).
 - Bloc « PR liée » (un bloc par PR liée) : un lien vers la page PR interne, la date de merge et le nombre de commits, le titre brut de la PR, puis l'encart **« Description de la PR pour ce ticket »**.
   - Cet encart affiche l'item de la description dont `key === ticket.cle`. S'il n'y en a pas, il est masqué.
@@ -275,7 +275,6 @@ Référence visuelle : le DS **MonSenior Pulse**. On garde ses couleurs et ses c
 | --- | --- | --- |
 | Visiteurs uniques par semaine hors équipe tech | 15 à 30 jours après le lancement : au moins 10 | Vercel Analytics ou GA4 |
 | Part des visites qui ouvrent une journée | Au moins 50 % | Événement `day_open` |
-| Clics vers Jira ou GitHub depuis une fiche | Suivi, sans cible | Événements `open_jira` et `open_github` |
 | Intervention manuelle pour publier une nouveauté | 0 | Constat |
 | Écart entre le Sheet et le site | Moins de 5 min | Cache côté client seulement |
 

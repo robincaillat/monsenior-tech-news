@@ -1,4 +1,3 @@
-import { ExternalLink } from 'lucide-react'
 import type { ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import { productConfig } from '../data/config'
@@ -45,22 +44,6 @@ export function Dot({ produit, title }: { produit: string; title?: string }) {
       className="inline-block size-2.5 shrink-0 rounded-full"
       style={{ background: productConfig(produit).dot }}
     />
-  )
-}
-
-export function ExternalButton({ href, children, onClick }: { href: string; children: ReactNode; onClick?: () => void }) {
-  if (!href) return null
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={onClick}
-      className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-navy px-[18px] text-sm font-semibold text-white no-underline transition-[background-color] duration-150 ease-out hover:bg-[hsl(225_47%_18%)] hover:text-white"
-    >
-      {children}
-      <ExternalLink size={16} strokeWidth={2} aria-hidden="true" />
-    </a>
   )
 }
 
