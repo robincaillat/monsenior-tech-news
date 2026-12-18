@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureModel } from './fixtures'
-import { buildModel } from './model'
+import { buildModel, repoFromUrl } from './model'
 
 const m = fixtureModel()
 
@@ -93,5 +93,15 @@ describe('résumés de l’onglet journee', () => {
   it('ignore les dates invalides et les résumés vides, garde la première ligne', () => {
     const m = buildModel([], [], [resume('11/12', 'x'), resume('2026-12-10', ''), resume('2026-12-09', 'A'), resume('2026-12-09', 'B')])
     expect(m.getDays().map((d) => [d.date, d.resume])).toEqual([['2026-12-09', 'A']])
+  })
+})
+
+describe('colonne repo absente', () => {
+  it('lit le repo dans l’URL de la PR', () => {
+    expect(repoFromUrl('https://github.com/groupe-monsenior/monsenior-pulse/pull/39')).toBe('monsenior-pulse')
+    expect(repoFromUrl('')).toBe('')
+    const raw = { produit: 'Pulse', numero: '39', titre: 'T', url: 'https://github.com/groupe-monsenior/monsenior-pulse/pull/39', date_merge: '2026-12-16 09:52', description: '', tickets: '', nb_commits: '1' }
+    const m = buildModel([raw as never], [])
+    expect(m.getDay('2026-12-16')!.prs.map((p) => p.id)).toEqual(['monsenior-pulse#39'])
   })
 })

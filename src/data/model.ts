@@ -26,12 +26,17 @@ const s = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v
 const desc = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0)
 const uniq = <T,>(list: T[]) => [...new Set(list)]
 
+/** Nom du repo lu dans l'URL GitHub de la PR (`…/org/repo/pull/38`), si la colonne `repo` manque. */
+export function repoFromUrl(url: string): string {
+  return url.match(/github\.com\/[^/]+\/([^/]+)\/pull\//)?.[1] ?? ''
+}
+
 export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[], rawJournees: RawJournee[] = []): Model {
   // 1. Normalisation
   const prs: PR[] = []
   const prById = new Map<string, PR>()
   for (const r of rawPrs) {
-    const repo = s(r.repo)
+    const repo = s(r.repo) || repoFromUrl(s(r.url))
     const numero = s(r.numero)
     if (!repo || !numero) continue
     const id = `${repo}#${numero}`
