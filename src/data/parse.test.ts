@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { displayTitle, parseDescription, parseItem, splitList } from './parse'
+import { displayTitle, parseDescription, parseItem, parseResume, splitList } from './parse'
 
 describe('parseItem (4.5)', () => {
   it('lit une puce « **CLÉ · topic** : texte »', () => {
@@ -47,5 +47,23 @@ describe('splitList', () => {
   it('découpe sur les virgules et ignore le vide', () => {
     expect(splitList('PULSE-1, PULSE-2')).toEqual(['PULSE-1', 'PULSE-2'])
     expect(splitList('')).toEqual([])
+  })
+})
+
+describe('parseResume', () => {
+  it('découpe par produit', () => {
+    expect(parseResume("Mon Espace : nouvelle page de connexion. Pulse : fiche AF enrichie.")).toEqual([
+      { produit: 'Mon Espace', text: 'Nouvelle page de connexion.' },
+      { produit: 'Pulse', text: 'Fiche AF enrichie.' },
+    ])
+  })
+  it("ne coupe pas sur un nom de produit au milieu d'une phrase", () => {
+    expect(parseResume('Pulse : les scores remontent dans Pulse : test.')).toEqual([
+      { produit: 'Pulse', text: 'Les scores remontent dans Pulse : test.' },
+    ])
+  })
+  it('garde un texte sans produit tel quel', () => {
+    expect(parseResume('Rien de visible cette fois.')).toEqual([{ produit: null, text: 'Rien de visible cette fois.' }])
+    expect(parseResume('  ')).toEqual([])
   })
 })

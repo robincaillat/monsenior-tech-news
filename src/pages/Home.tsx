@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { productConfig } from '../data/config'
 import { longDate, shortDate, weekdayName } from '../data/dates'
-import type { Day, DayTopic } from '../data/types'
+import type { Day, DayTopic, ResumePart } from '../data/types'
 import { Dot } from '../components/ui'
 import { Main, Skeleton, WithModel } from '../components/states'
 import { dayPath } from '../paths'
@@ -35,6 +35,17 @@ export function pickTopics(topics: DayTopic[], max: number): DayTopic[] {
   return picked.sort((a, b) => a - b).map((i) => topics[i])
 }
 
+/** Une journée a sa place sur l'accueil si elle a un résumé ou au moins une PR. */
+export const onHome = (day: Day) => day.resume !== '' || day.status !== 'empty'
+
+/** Produits cités par le résumé, sinon ceux des PR du jour. */
+export function dayProducts(day: Day): string[] {
+  if (!day.resume) return day.produits
+  return [...new Set(day.resumeParts.flatMap((p) => (p.produit && !productConfig(p.produit).technical ? [p.produit] : [])))]
+}
+
+const partKey = (p: ResumePart, i: number) => `${p.produit ?? ''}-${i}`
+
 function Banner({ day }: { day: Day }) {
   return (
     <Link
@@ -51,17 +62,28 @@ function Banner({ day }: { day: Day }) {
         <span className="inline-flex h-11 items-center self-start rounded-lg bg-white px-[18px] text-sm font-bold text-navy">Lire la journée</span>
       </div>
       <ul className="m-0 flex flex-[1_1_360px] list-none flex-col justify-center p-0">
-        {pickTopics(day.topics, 6).map((t, i, list) => (
-          <li
-            key={`${t.produit}-${t.topic}`}
-            className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}
-          >
-            <span className="text-xs font-semibold" style={{ color: productConfig(t.produit).onNavy }}>
-              {t.produit}
-            </span>
-            <span className="text-lg font-bold sm:text-xl">{t.topic}</span>
-          </li>
-        ))}
+        {day.resume
+          ? day.resumeParts.map((p, i, list) => (
+              <li key={partKey(p, i)} className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}>
+                {p.produit && (
+                  <span className="text-xs font-semibold" style={{ color: productConfig(p.produit).onNavy }}>
+                    {p.produit}
+                  </span>
+                )}
+                <span className="text-lg leading-snug font-bold text-pretty sm:text-xl">{p.text}</span>
+              </li>
+            ))
+          : pickTopics(day.topics, 6).map((t, i, list) => (
+            <li
+              key={`${t.produit}-${t.topic}`}
+              className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}
+            >
+              <span className="text-xs font-semibold" style={{ color: productConfig(t.produit).onNavy }}>
+                {t.produit}
+              </span>
+              <span className="text-lg font-bold sm:text-xl">{t.topic}</span>
+            </li>
+          ))}
       </ul>
     </Link>
   )
@@ -75,6 +97,32 @@ const cardHead = (day: Day) => (
 )
 
 function DayCard({ day }: { day: Day }) {
+  if (day.resume) {
+    return (
+      <Link
+        to={dayPath(day.date)}
+        className="card-link flex min-h-[220px] flex-1 flex-col gap-3.5 rounded-xl bg-card p-5 text-ink no-underline shadow-card hover:text-ink"
+      >
+        <div className="flex items-start justify-between gap-2">
+          {cardHead(day)}
+          <div className="flex gap-1.5 pt-1.5">
+            {dayProducts(day).map((p) => (
+              <Dot key={p} produit={p} title={p} />
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-grow flex-col gap-2.5">
+          {day.resumeParts.map((p, i) => (
+            <p key={partKey(p, i)} className="m-0 text-[15px] leading-[1.45]">
+              {p.produit && <span className="font-semibold" style={{ color: productConfig(p.produit).fg }}>{p.produit} · </span>}
+              {p.text}
+            </p>
+          ))}
+        </div>
+        <span className="text-[13px] font-semibold text-link">Lire la journée</span>
+      </Link>
+    )
+  }
   if (day.status === 'tech') {
     return (
       <Link
@@ -130,8 +178,8 @@ export function Home() {
   return (
     <WithModel skeleton={<HomeSkeleton />}>
       {(model) => {
-        const days = model.getDays().filter((d) => d.status !== 'empty')
-        const latest = days.find((d) => d.status === 'full')
+        const days = model.getDays().filter(onHome)
+        const latest = days.find((d) => d.resume || d.status === 'full')
         const rest = days.filter((d) => d !== latest)
         return (
           <Main className="gap-6 pt-10">

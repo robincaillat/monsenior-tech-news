@@ -1,7 +1,7 @@
 import { productConfig, productRank } from './config'
 import { isValidDay, splitDateTime } from './dates'
-import { displayTitle, parseDescription, splitList } from './parse'
-import type { Day, DayStatus, DayTopic, PR, RawPR, RawTicket, Ticket } from './types'
+import { displayTitle, parseDescription, parseResume, splitList } from './parse'
+import type { Day, DayStatus, DayTopic, PR, RawJournee, RawPR, RawTicket, Ticket } from './types'
 import { allPoles, dashboardRows, type DashboardFilters, type DashboardRow } from './dashboard'
 
 export interface Model {
@@ -9,7 +9,7 @@ export interface Model {
   tickets: Ticket[]
   /** Pôles cités par les tickets, triés. */
   poles: string[]
-  /** Toutes les journées qui ont au moins une PR ou un ticket, de la plus récente à la plus ancienne. */
+  /** Toutes les journées qui ont au moins une PR, un ticket ou un résumé, de la plus récente à la plus ancienne. */
   getDays(): Day[]
   /**
    * Journée demandée. `null` si la date est mal formée ou hors de la période
@@ -26,7 +26,7 @@ const s = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v
 const desc = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0)
 const uniq = <T,>(list: T[]) => [...new Set(list)]
 
-export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[]): Model {
+export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[], rawJournees: RawJournee[] = []): Model {
   // 1. Normalisation
   const prs: PR[] = []
   const prById = new Map<string, PR>()
@@ -101,8 +101,16 @@ export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[]): Model {
   prs.sort((a, b) => desc(a.dateMerge, b.dateMerge))
   tickets.sort((a, b) => desc(a.dateProduction, b.dateProduction))
 
-  // 4. Journées (4.7, 4.8)
-  const dayKeys = uniq([...prs.map((p) => p.day), ...tickets.map((t) => t.day)].filter(isValidDay)).sort(desc)
+  // 4. Résumés rédigés (onglet `journee`) : une ligne par date, la première l'emporte.
+  const resumes = new Map<string, string>()
+  for (const r of rawJournees) {
+    const date = s(r.date)
+    const resume = s(r.resume)
+    if (isValidDay(date) && resume && !resumes.has(date)) resumes.set(date, resume)
+  }
+
+  // 5. Journées (4.7, 4.8)
+  const dayKeys = uniq([...prs.map((p) => p.day), ...tickets.map((t) => t.day), ...resumes.keys()].filter(isValidDay)).sort(desc)
   const minDay = dayKeys[dayKeys.length - 1]
   const maxDay = dayKeys[0]
 
@@ -134,6 +142,8 @@ export function buildModel(rawPrs: RawPR[], rawTickets: RawTicket[]): Model {
       tickets: tickets.filter((t) => t.day === date),
       produits: uniq(productPrs.map((p) => p.produit)).sort((a, b) => productRank(a) - productRank(b)),
       topics,
+      resume: resumes.get(date) ?? '',
+      resumeParts: parseResume(resumes.get(date) ?? ''),
     }
     dayCache.set(date, day)
     return day

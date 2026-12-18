@@ -1,6 +1,6 @@
 import { SOURCES } from './config'
 import { buildModel, type Model } from './model'
-import type { RawPR, RawTicket } from './types'
+import type { RawJournee, RawPR, RawTicket } from './types'
 
 /** Au-delà de cet âge, les données sont rechargées au retour sur l'onglet. */
 export const MAX_AGE_MS = 5 * 60 * 1000
@@ -22,9 +22,11 @@ async function fetchJson<T>(url: string): Promise<T[]> {
  */
 export function loadModel(force = false): Promise<Model> {
   if (!cache || force) {
-    const p = Promise.all([fetchJson<RawPR>(SOURCES.prs), fetchJson<RawTicket>(SOURCES.tickets)]).then(([prs, tickets]) => {
+    // Les résumés sont un plus : si l'onglet `journee` ne répond pas, le site s'affiche sans eux.
+    const journees = fetchJson<RawJournee>(SOURCES.journee).catch(() => [] as RawJournee[])
+    const p = Promise.all([fetchJson<RawPR>(SOURCES.prs), fetchJson<RawTicket>(SOURCES.tickets), journees]).then(([prs, tickets, resumes]) => {
       loadedAt = Date.now()
-      return buildModel(prs, tickets)
+      return buildModel(prs, tickets, resumes)
     })
     const previous = cache
     cache = p.catch((err) => {

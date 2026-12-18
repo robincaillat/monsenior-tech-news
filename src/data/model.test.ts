@@ -79,3 +79,19 @@ describe('journées (4.7, 4.8)', () => {
     expect(empty.getDay('2026-12-10')).toBeNull()
   })
 })
+
+describe('résumés de l’onglet journee', () => {
+  const resume = (date: string, text: string) => ({ date, resume: text })
+  it('rattache le résumé à sa journée, même sans PR', () => {
+    const m = buildModel([], [], [resume('2026-12-11', 'Mon Espace : le dossier présente le programme.')])
+    const day = m.getDay('2026-12-11')!
+    expect(day.status).toBe('empty')
+    expect(day.resume).toBe('Mon Espace : le dossier présente le programme.')
+    expect(day.resumeParts).toEqual([{ produit: 'Mon Espace', text: 'Le dossier présente le programme.' }])
+    expect(m.getDays().map((d) => d.date)).toEqual(['2026-12-11'])
+  })
+  it('ignore les dates invalides et les résumés vides, garde la première ligne', () => {
+    const m = buildModel([], [], [resume('11/12', 'x'), resume('2026-12-10', ''), resume('2026-12-09', 'A'), resume('2026-12-09', 'B')])
+    expect(m.getDays().map((d) => [d.date, d.resume])).toEqual([['2026-12-09', 'A']])
+  })
+})

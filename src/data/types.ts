@@ -28,6 +28,20 @@ export interface RawTicket {
   url: string
 }
 
+/** Ligne brute de l'onglet `journee` : le résumé rédigé d'une journée. */
+export interface RawJournee {
+  date: string
+  prs?: string
+  tickets?: string
+  resume: string
+}
+
+/** Un morceau du résumé d'une journée, rattaché à un produit quand il commence par « Produit : ». */
+export interface ResumePart {
+  produit: string | null
+  text: string
+}
+
 /** Une puce de la description d'une PR (section 4.5). */
 export interface Item {
   key: string | null
@@ -99,4 +113,8 @@ export interface Day {
   produits: string[]
   /** Topics non techniques, dans l'ordre d'affichage. */
   topics: DayTopic[]
+  /** Résumé rédigé de l'onglet `journee`, vide s'il n'y en a pas. */
+  resume: string
+  /** Le résumé découpé par produit. */
+  resumeParts: ResumePart[]
 }

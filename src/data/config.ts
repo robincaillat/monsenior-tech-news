@@ -40,4 +40,5 @@ export function productRank(id: string): number {
 export const SOURCES = {
   prs: 'https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/prs',
   tickets: 'https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/tickets',
+  journee: 'https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/journee',
 }

@@ -1,4 +1,5 @@
-import type { Item } from './types'
+import { PRODUCTS } from './config'
+import type { Item, ResumePart } from './types'
 
 const KEY = '[A-Z][A-Z0-9]+-\\d+'
 const KEYS = `${KEY}(?:\\s*,\\s*${KEY})*`
@@ -18,6 +19,32 @@ export function displayTitle(titre: string): string {
     .trim()
     .replace(new RegExp(`^${KEYS}\\s*:\\s*`), '')
     .replace(new RegExp(`\\s*\\(${KEYS}\\)$`), '')
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Découpe un résumé de journée par produit. Un morceau commence par
+ * « Produit : » en début de texte ou après une fin de phrase.
+ * Le texte avant le premier produit reconnu forme un morceau sans produit.
+ */
+export function parseResume(resume: string): ResumePart[] {
+  const text = resume.trim()
+  if (!text) return []
+  const names = PRODUCTS.map((p) => escapeRe(p.id)).join('|')
+  const re = new RegExp(`(?:^|(?<=[.!?…])\\s+)(${names})\\s*:\\s+`, 'g')
+  const marks = [...text.matchAll(re)]
+  if (marks.length === 0) return [{ produit: null, text }]
+  const parts: ResumePart[] = []
+  const head = text.slice(0, marks[0].index).trim()
+  if (head) parts.push({ produit: null, text: head })
+  marks.forEach((m, i) => {
+    const start = m.index! + m[0].length
+    const end = i + 1 < marks.length ? marks[i + 1].index : text.length
+    const body = text.slice(start, end).trim()
+    if (body) parts.push({ produit: m[1], text: body.charAt(0).toUpperCase() + body.slice(1) })
+  })
+  return parts
 }
 
 const hasInlineCode = (s: string | null) => !!s && /`[^`]+`/.test(s)
