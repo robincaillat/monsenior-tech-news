@@ -1,4 +1,4 @@
-import { PRODUCTS } from './config'
+import { PRODUCTS, productRank } from './config'
 import type { Item, ResumePart } from './types'
 
 const KEY = '[A-Z][A-Z0-9]+-\\d+'
@@ -24,25 +24,52 @@ export function displayTitle(titre: string): string {
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * Découpe un résumé de journée par produit. Un morceau commence par
- * « Produit : » en début de texte ou après une fin de phrase.
- * Le texte avant le premier produit reconnu forme un morceau sans produit.
+ * Lit le résumé d'une journée. Format attendu, un objet JSON :
+ * `{"Mon Espace": ["Point 1", "Point 2"], "Pulse": ["Point 3"]}`.
+ * Les produits sont rangés dans l'ordre de la config ; les points vides sont ignorés.
+ * Un ancien résumé en texte (« Mon Espace : … Pulse : … ») est encore lu, un point par produit.
  */
 export function parseResume(resume: string): ResumePart[] {
   const text = resume.trim()
   if (!text) return []
+  const json = parseResumeJson(text)
+  const parts = json ?? parseResumeText(text)
+  return parts.sort((a, b) => rank(a.produit) - rank(b.produit))
+}
+
+const rank = (produit: string | null) => (produit === null ? -1 : productRank(produit))
+
+function parseResumeJson(text: string): ResumePart[] | null {
+  if (!text.startsWith('{')) return null
+  let data: unknown
+  try {
+    data = JSON.parse(text)
+  } catch {
+    return null
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null
+  const parts: ResumePart[] = []
+  for (const [key, value] of Object.entries(data)) {
+    const list = Array.isArray(value) ? value : [value]
+    const items = list.filter((v): v is string => typeof v === 'string').map((v) => v.trim()).filter(Boolean)
+    if (items.length) parts.push({ produit: key.trim() || null, items })
+  }
+  return parts
+}
+
+function parseResumeText(text: string): ResumePart[] {
   const names = PRODUCTS.map((p) => escapeRe(p.id)).join('|')
   const re = new RegExp(`(?:^|(?<=[.!?…])\\s+)(${names})\\s*:\\s+`, 'g')
   const marks = [...text.matchAll(re)]
-  if (marks.length === 0) return [{ produit: null, text }]
+  if (marks.length === 0) return [{ produit: null, items: [text] }]
   const parts: ResumePart[] = []
   const head = text.slice(0, marks[0].index).trim()
-  if (head) parts.push({ produit: null, text: head })
+  if (head) parts.push({ produit: null, items: [head] })
   marks.forEach((m, i) => {
     const start = m.index! + m[0].length
     const end = i + 1 < marks.length ? marks[i + 1].index : text.length
     const body = text.slice(start, end).trim()
-    if (body) parts.push({ produit: m[1], text: body.charAt(0).toUpperCase() + body.slice(1) })
+    if (body) parts.push({ produit: m[1], items: [body.charAt(0).toUpperCase() + body.slice(1)] })
   })
   return parts
 }

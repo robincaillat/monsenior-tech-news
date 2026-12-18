@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { productConfig, productRank } from '../data/config'
 import { longDate, shortDate, weekdayName } from '../data/dates'
-import type { Day, DayTopic, ResumePart } from '../data/types'
+import type { Day, DayTopic } from '../data/types'
 import { Dot } from '../components/ui'
 import { Main, Skeleton, WithModel } from '../components/states'
 import { dayPath } from '../paths'
@@ -45,7 +45,11 @@ export function dayProducts(day: Day): string[] {
   return [...new Set(cited)].sort((a, b) => productRank(a) - productRank(b))
 }
 
-const partKey = (p: ResumePart, i: number) => `${p.produit ?? ''}-${i}`
+/** Les points du résumé, un par ligne, pour la bannière ; sinon les topics des PR. */
+export function bannerTopics(day: Day): DayTopic[] {
+  if (!day.resume) return day.topics
+  return day.resumeParts.flatMap((p) => p.items.map((topic) => ({ produit: p.produit ?? '', topic })))
+}
 
 function Banner({ day }: { day: Day }) {
   return (
@@ -63,28 +67,19 @@ function Banner({ day }: { day: Day }) {
         <span className="inline-flex h-11 items-center self-start rounded-lg bg-white px-[18px] text-sm font-bold text-navy">Lire la journée</span>
       </div>
       <ul className="m-0 flex flex-[1_1_360px] list-none flex-col justify-center p-0">
-        {day.resume
-          ? day.resumeParts.map((p, i, list) => (
-              <li key={partKey(p, i)} className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}>
-                {p.produit && (
-                  <span className="text-xs font-semibold" style={{ color: productConfig(p.produit).onNavy }}>
-                    {p.produit}
-                  </span>
-                )}
-                <span className="text-lg leading-snug font-bold text-pretty sm:text-xl">{p.text}</span>
-              </li>
-            ))
-          : pickTopics(day.topics, 6).map((t, i, list) => (
-            <li
-              key={`${t.produit}-${t.topic}`}
-              className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}
-            >
+        {pickTopics(bannerTopics(day), 6).map((t, i, list) => (
+          <li
+            key={`${t.produit}-${t.topic}`}
+            className={`flex flex-col gap-1 py-3.5 ${i < list.length - 1 ? 'border-b border-white/15' : ''}`}
+          >
+            {t.produit && (
               <span className="text-xs font-semibold" style={{ color: productConfig(t.produit).onNavy }}>
                 {t.produit}
               </span>
-              <span className="text-lg font-bold sm:text-xl">{t.topic}</span>
-            </li>
-          ))}
+            )}
+            <span className="text-lg leading-snug font-bold text-pretty sm:text-xl">{t.topic}</span>
+          </li>
+        ))}
       </ul>
     </Link>
   )
@@ -112,12 +107,22 @@ function DayCard({ day }: { day: Day }) {
             ))}
           </div>
         </div>
-        <div className="flex flex-grow flex-col gap-2.5">
-          {day.resumeParts.map((p, i) => (
-            <p key={partKey(p, i)} className="m-0 text-[15px] leading-[1.45]">
-              {p.produit && <span className="font-semibold" style={{ color: productConfig(p.produit).fg }}>{p.produit} · </span>}
-              {p.text}
-            </p>
+        <div className="flex flex-grow flex-col gap-3">
+          {day.resumeParts.map((p) => (
+            <div key={p.produit ?? ''} className="flex flex-col gap-1">
+              {p.produit && (
+                <span className="text-xs font-semibold" style={{ color: productConfig(p.produit).fg }}>
+                  {p.produit}
+                </span>
+              )}
+              <ul className="m-0 flex list-disc flex-col gap-1 pl-[18px] marker:text-muted">
+                {p.items.map((item) => (
+                  <li key={item} className="text-[15px] leading-[1.4] font-semibold">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
         <span className="text-[13px] font-semibold text-link">Lire la journée</span>

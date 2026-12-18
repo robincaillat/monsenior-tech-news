@@ -51,19 +51,28 @@ describe('splitList', () => {
 })
 
 describe('parseResume', () => {
-  it('découpe par produit', () => {
-    expect(parseResume("Mon Espace : nouvelle page de connexion. Pulse : fiche AF enrichie.")).toEqual([
-      { produit: 'Mon Espace', text: 'Nouvelle page de connexion.' },
-      { produit: 'Pulse', text: 'Fiche AF enrichie.' },
+  it('lit le format JSON par produit, dans l’ordre de la config', () => {
+    const json = '{"Pulse": ["Fiche AF enrichie", " "], "Mon Espace": ["Nouvelle page de connexion", "Profil modifiable"]}'
+    expect(parseResume(json)).toEqual([
+      { produit: 'Mon Espace', items: ['Nouvelle page de connexion', 'Profil modifiable'] },
+      { produit: 'Pulse', items: ['Fiche AF enrichie'] },
     ])
   })
-  it("ne coupe pas sur un nom de produit au milieu d'une phrase", () => {
+  it('accepte une chaîne seule à la place d’une liste et ignore les produits vides', () => {
+    expect(parseResume('{"Pulse": "Notifications SMS", "Mon Espace": []}')).toEqual([{ produit: 'Pulse', items: ['Notifications SMS'] }])
+  })
+  it('lit encore l’ancien format texte', () => {
+    expect(parseResume('Mon Espace : nouvelle page de connexion. Pulse : fiche AF enrichie.')).toEqual([
+      { produit: 'Mon Espace', items: ['Nouvelle page de connexion.'] },
+      { produit: 'Pulse', items: ['Fiche AF enrichie.'] },
+    ])
     expect(parseResume('Pulse : les scores remontent dans Pulse : test.')).toEqual([
-      { produit: 'Pulse', text: 'Les scores remontent dans Pulse : test.' },
+      { produit: 'Pulse', items: ['Les scores remontent dans Pulse : test.'] },
     ])
   })
-  it('garde un texte sans produit tel quel', () => {
-    expect(parseResume('Rien de visible cette fois.')).toEqual([{ produit: null, text: 'Rien de visible cette fois.' }])
+  it('garde un texte sans produit ou un JSON cassé tel quel', () => {
+    expect(parseResume('Rien de visible cette fois.')).toEqual([{ produit: null, items: ['Rien de visible cette fois.'] }])
+    expect(parseResume('{"Pulse": [')).toEqual([{ produit: null, items: ['{"Pulse": ['] }])
     expect(parseResume('  ')).toEqual([])
   })
 })

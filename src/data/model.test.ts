@@ -87,7 +87,7 @@ describe('résumés de l’onglet journee', () => {
     const day = m.getDay('2026-12-11')!
     expect(day.status).toBe('empty')
     expect(day.resume).toBe('Mon Espace : le dossier présente le programme.')
-    expect(day.resumeParts).toEqual([{ produit: 'Mon Espace', text: 'Le dossier présente le programme.' }])
+    expect(day.resumeParts).toEqual([{ produit: 'Mon Espace', items: ['Le dossier présente le programme.'] }])
     expect(m.getDays().map((d) => d.date)).toEqual(['2026-12-11'])
   })
   it('ignore les dates invalides et les résumés vides, garde la première ligne', () => {

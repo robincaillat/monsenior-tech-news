@@ -112,19 +112,27 @@ function ProductSection({ produit, prs }: { produit: string; prs: PR[] }) {
   )
 }
 
-/** Le résumé rédigé de la journée (onglet `journee`), un paragraphe par produit. */
+/** Le résumé de la journée (onglet `journee`) : une liste de points par produit. */
 function Resume({ day }: { day: Day }) {
   return (
     <section aria-labelledby="resume" className="flex flex-col gap-4 rounded-xl bg-card p-5 shadow-card sm:p-7">
       <h2 id="resume" className="m-0 text-lg font-extrabold">
         En résumé
       </h2>
-      {day.resumeParts.map((p, i) => (
-        <div key={`${p.produit ?? ''}-${i}`} className="flex flex-col items-start gap-2">
-          {p.produit && <ProductBadge produit={p.produit} />}
-          <p className="m-0 max-w-[70ch] text-[17px] leading-[1.55] text-pretty">{p.text}</p>
-        </div>
-      ))}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
+        {day.resumeParts.map((p) => (
+          <div key={p.produit ?? ''} className="flex flex-col items-start gap-3">
+            {p.produit && <ProductBadge produit={p.produit} />}
+            <ul className="m-0 flex list-disc flex-col gap-2 pl-5 marker:text-muted">
+              {p.items.map((item) => (
+                <li key={item} className="text-base leading-[1.5] text-pretty">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

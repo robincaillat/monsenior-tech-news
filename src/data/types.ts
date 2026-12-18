@@ -36,10 +36,10 @@ export interface RawJournee {
   resume: string
 }
 
-/** Un morceau du résumé d'une journée, rattaché à un produit quand il commence par « Produit : ». */
+/** Les points du résumé d'une journée pour un produit (`null` : sans produit). */
 export interface ResumePart {
   produit: string | null
-  text: string
+  items: string[]
 }
 
 /** Une puce de la description d'une PR (section 4.5). */
