@@ -2,7 +2,7 @@
 
 Le Product Blog interne : ce qui change dans Mon Espace et Pulse, jour par jour, plus un Dashboard qui croise PR GitHub et tickets Jira.
 
-Le site lit le Google Sheet de suivi à chaque visite (via opensheet). Rien à publier à la main, aucun backend.
+Le site lit le Google Sheet de suivi à chaque visite (via opensheet) : onglets `prs`, `tickets` et `journee` (le résumé de chaque journée, affiché sur l'accueil). Rien à publier à la main, aucun backend.
 
 La spec complète est dans [`docs/SPEC.md`](docs/SPEC.md) et les maquettes dans [`docs/designs/`](docs/designs/).
 

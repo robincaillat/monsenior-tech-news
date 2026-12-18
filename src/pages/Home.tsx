@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { productConfig } from '../data/config'
+import { productConfig, productRank } from '../data/config'
 import { longDate, shortDate, weekdayName } from '../data/dates'
 import type { Day, DayTopic, ResumePart } from '../data/types'
 import { Dot } from '../components/ui'
@@ -41,7 +41,8 @@ export const onHome = (day: Day) => day.resume !== '' || day.status !== 'empty'
 /** Produits cités par le résumé, sinon ceux des PR du jour. */
 export function dayProducts(day: Day): string[] {
   if (!day.resume) return day.produits
-  return [...new Set(day.resumeParts.flatMap((p) => (p.produit && !productConfig(p.produit).technical ? [p.produit] : [])))]
+  const cited = day.resumeParts.flatMap((p) => (p.produit && !productConfig(p.produit).technical ? [p.produit] : []))
+  return [...new Set(cited)].sort((a, b) => productRank(a) - productRank(b))
 }
 
 const partKey = (p: ResumePart, i: number) => `${p.produit ?? ''}-${i}`

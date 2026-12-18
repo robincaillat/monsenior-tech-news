@@ -38,6 +38,7 @@ Conséquence : les équipes découvrent les changements en les subissant, et Rob
 | --- | --- |
 | PR | `https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/prs` |
 | Tickets | `https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/tickets` |
+| Résumés par journée | `https://opensheet.elk.sh/1fmnn82ky-Ym2eag8u_wb4OkVXqjR7gUfkKWZXULpx5c/journee` |
 
 Les deux renvoient un tableau d'objets dont toutes les valeurs sont des **chaînes**. Une cellule vide vaut `""`.
 
@@ -71,6 +72,17 @@ Les deux renvoient un tableau d'objets dont toutes les valeurs sont des **chaîn
 | `produit` | `Mon Espace` | Vide pour environ la moitié des tickets : afficher `—`, filtre « Non renseigné » |
 | `prs` | `monsenior-mon-espace#34, monsenior-mon-espace#32` | Format `repo#numero`, séparé par `, ` |
 | `url` | `https://monsenior.atlassian.net/browse/PULSE-232` | |
+
+### 4.3 bis Schéma `journee`
+
+Une ligne par journée : `date` (`AAAA-MM-JJ`), `prs`, `tickets` et `resume`.
+
+- Le `resume` remplace les topics sur la page d'accueil (bannière et cartes).
+- Il est découpé par produit : un morceau commence par « Mon Espace : » ou « Pulse : » en début de texte ou après une fin de phrase.
+- Une date avec un résumé apparaît sur l'accueil même sans PR (journée de tickets seuls).
+- Sans résumé pour une date, l'accueil garde le rendu des sections 4.8 et 6.1.
+- Si l'onglet ne répond pas, le site s'affiche sans les résumés.
+- Les colonnes `prs` et `tickets` ne sont pas lues : la vue Journée reste calculée depuis les onglets `prs` et `tickets`.
 
 ### 4.4 Rapprochement PR ↔ tickets (fait par le code)
 
@@ -140,7 +152,7 @@ Barre du haut, sur tous les écrans : « MonSenior | Quoi de neuf » à gauche, 
 ### 6.1 Grille des journées `/` — P0
 
 - Titre h1 : **« Les nouveautés tech »**.
-- **Bannière** en haut, pour la journée `full` la plus récente.
+- **Bannière** en haut, pour la journée la plus récente qui a un résumé (4.3 bis) ou au moins une PR non Hub.
   - Fond navy, coins de 16 px, carte entière cliquable vers `/jours/:date`.
   - À gauche : le libellé « Dernière journée », la date en grand (`Jeudi 10 décembre`, 56 px Montserrat) et un bouton blanc « Lire la journée ».
   - À droite : la liste des topics non techniques de la journée, max 6. Chaque ligne affiche le produit en petit puis le topic.
