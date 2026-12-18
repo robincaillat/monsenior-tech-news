@@ -77,7 +77,7 @@ Les deux renvoient un tableau d'objets dont toutes les valeurs sont des **chaîn
 
 Une ligne par journée : `date` (`AAAA-MM-JJ`), `prs`, `tickets` et `resume`.
 
-- Le `resume` remplace les topics sur la page d'accueil (bannière et cartes).
+- Le `resume` remplace les topics sur la page d'accueil (bannière et cartes) et ouvre la vue Journée (6.2).
 - Il est découpé par produit : un morceau commence par « Mon Espace : » ou « Pulse : » en début de texte ou après une fin de phrase.
 - Une date avec un résumé apparaît sur l'accueil même sans PR (journée de tickets seuls).
 - Sans résumé pour une date, l'accueil garde le rendu des sections 4.8 et 6.1.
@@ -171,6 +171,7 @@ Barre du haut, sur tous les écrans : « MonSenior | Quoi de neuf » à gauche, 
 ### 6.2 Journée `/jours/:date` — P0
 
 - Un lien retour « ← Toutes les journées », le h1 avec la date longue, puis la ligne « N PR mergées · M tickets passés en production ».
+- Si la journée a un résumé (4.3 bis) : une carte « En résumé » sous l'en-tête, un paragraphe par produit précédé de son badge. Une journée sans PR ni ticket mais avec un résumé affiche seulement ce résumé.
 - Une section par produit, dans l'ordre **Mon Espace → Pulse → Hub**. Une section vide est masquée.
 - **Mon Espace et Pulse** : une carte par PR, de la plus récente à la plus ancienne.
   - En tête : `PR #38 · 23:24`, puis le titre d'affichage, lien vers la page PR.

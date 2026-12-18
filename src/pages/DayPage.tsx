@@ -4,7 +4,7 @@ import { productConfig, productRank } from '../data/config'
 import { longDate } from '../data/dates'
 import type { Day, PR } from '../data/types'
 import { track } from '../analytics'
-import { Dot, plural } from '../components/ui'
+import { Dot, ProductBadge, plural } from '../components/ui'
 import { Main, NotFound, Skeleton, WithModel } from '../components/states'
 import { prPath, ticketPath } from '../paths'
 
@@ -112,6 +112,23 @@ function ProductSection({ produit, prs }: { produit: string; prs: PR[] }) {
   )
 }
 
+/** Le résumé rédigé de la journée (onglet `journee`), un paragraphe par produit. */
+function Resume({ day }: { day: Day }) {
+  return (
+    <section aria-labelledby="resume" className="flex flex-col gap-4 rounded-xl bg-card p-5 shadow-card sm:p-7">
+      <h2 id="resume" className="m-0 text-lg font-extrabold">
+        En résumé
+      </h2>
+      {day.resumeParts.map((p, i) => (
+        <div key={`${p.produit ?? ''}-${i}`} className="flex flex-col items-start gap-2">
+          {p.produit && <ProductBadge produit={p.produit} />}
+          <p className="m-0 max-w-[70ch] text-[17px] leading-[1.55] text-pretty">{p.text}</p>
+        </div>
+      ))}
+    </section>
+  )
+}
+
 function DayView({ day }: { day: Day }) {
   useEffect(() => {
     track('day_open', { date: day.date })
@@ -120,7 +137,8 @@ function DayView({ day }: { day: Day }) {
   const groups = new Map<string, PR[]>()
   for (const pr of day.prs) groups.set(pr.produit, [...(groups.get(pr.produit) ?? []), pr])
   const ordered = [...groups.keys()].sort((a, b) => productRank(a) - productRank(b))
-  const empty = day.prs.length === 0 && day.tickets.length === 0
+  const noActivity = day.prs.length === 0 && day.tickets.length === 0
+  const empty = noActivity && !day.resume
 
   return (
     <Main className="gap-10">
@@ -129,7 +147,7 @@ function DayView({ day }: { day: Day }) {
           ← Toutes les journées
         </Link>
         <h1 className="m-0 text-[36px] leading-[1.1] font-extrabold sm:text-5xl">{longDate(day.date)}</h1>
-        {!empty && (
+        {!noActivity && (
           <p className="tabular m-0 text-base text-muted">
             {plural(day.prs.length, 'PR mergée', 'PR mergées')} ·{' '}
             {plural(day.tickets.length, 'ticket passé en production', 'tickets passés en production')}
@@ -146,7 +164,9 @@ function DayView({ day }: { day: Day }) {
         </div>
       )}
 
-      {!empty && (
+      {day.resume && <Resume day={day} />}
+
+      {!noActivity && (
         // 70 % pour les PR, 30 % pour les tickets ; une seule colonne sous 1024px.
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-8">
           <div className="flex min-w-0 flex-col gap-10">
